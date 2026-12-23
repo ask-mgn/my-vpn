@@ -1,0 +1,3211 @@
+html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="France VPN">
+  <meta name="theme-color" content="#0B0D12">
+  <meta name="format-detection" content="telephone=no">
+  <title>France VPN • Paris — AmneziaWG</title>
+
+  <!-- Иконка для экрана «Домой» iOS -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230B0D12'/%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)' fill-opacity='0.35'/%3E%3Cdefs%3E%3CradialGradient id='g' cx='0.2' cy='0.1' r='1'%3E%3Cstop offset='0' stop-color='%236366F1'/%3E%3Cstop offset='1' stop-color='%230B0D12' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M90 36l42 16v35c0 28-18 48-42 57-24-9-42-29-42-57V52l42-16z' fill='none' stroke='%2310B981' stroke-width='9' stroke-linejoin='round'/%3E%3Cpath d='M73 89l12 12 24-25' fill='none' stroke='%23FFFFFF' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <!-- PWA Manifest через data-URI -->
+  <link rel="manifest" href='data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22France%20VPN%20%E2%80%A2%20Paris%22%2C%22short_name%22%3A%22France%20VPN%22%2C%22description%22%3A%22%D0%9F%D0%B0%D0%BD%D0%B5%D0%BB%D1%8C%20%D1%83%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F%20AmneziaWG%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%230B0D12%22%2C%22theme_color%22%3A%22%230B0D12%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520512%2520512%27%253E%253Crect%2520width%3D%27512%27%2520height%3D%27512%27%2520rx%3D%27112%27%2520fill%3D%27%25230B0D12%27%2F%253E%253Cpath%2520d%3D%27M256%252096l120%252046v100c0%252080-52%2520138-120%2520166-68-28-120-86-120-166V142l120-46z%27%2520fill%3D%27none%27%2520stroke%3D%27%252310B981%27%2520stroke-width%3D%2726%27%2520stroke-linejoin%3D%27round%27%2F%253E%253Cpath%2520d%3D%27M208%2520254l34%252034%252068-72%27%2520fill%3D%27none%27%2520stroke%3D%27%2523FFFFFF%27%2520stroke-width%3D%2726%27%2520stroke-linecap%3D%27round%27%2520stroke-linejoin%3D%27round%27%2F%253E%253C%2Fsvg%3E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D'>
+
+  <!-- QRCode.js с CDN для клиентской генерации QR -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <style>
+    :root {
+      --bg: #0B0D12;
+      --glass: rgba(255, 255, 255, 0.05);
+      --glass-strong: rgba(255, 255, 255, 0.08);
+      --glass-modal: rgba(18, 22, 31, 0.88);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text: #F8FAFC;
+      --text-secondary: rgba(248, 250, 252, 0.62);
+      --text-muted: rgba(248, 250, 252, 0.42);
+      --emerald: #10B981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(16, 185, 129, 0.28);
+      --indigo: #6366F1;
+      --indigo-hover: #7376F8;
+      --indigo-soft: rgba(99, 102, 241, 0.16);
+      --indigo-border: rgba(99, 102, 241, 0.34);
+      --blue: #60A5FA;
+      --blue-soft: rgba(59, 130, 246, 0.13);
+      --blue-border: rgba(96, 165, 250, 0.28);
+      --coral: #EF4444;
+      --coral-soft: rgba(239, 68, 68, 0.14);
+      --coral-border: rgba(239, 68, 68, 0.28);
+      --amber: #F59E0B;
+      --amber-light: #FCD34D;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.34);
+      --radius-lg: 20px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      overscroll-behavior-y: contain;
+      padding-top: var(--safe-top);
+      padding-bottom: calc(28px + var(--safe-bottom));
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
+    }
+
+    body.modal-open {
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    /* Фоновые мягкие световые акценты под стеклом */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(84px);
+      opacity: 0.28;
+    }
+
+    .ambient-orb.one {
+      width: 280px;
+      height: 280px;
+      top: -90px;
+      left: -80px;
+      background: var(--indigo);
+    }
+
+    .ambient-orb.two {
+      width: 260px;
+      height: 260px;
+      top: 120px;
+      right: -110px;
+      background: var(--emerald);
+      opacity: 0.16;
+    }
+
+    .ambient-orb.three {
+      width: 260px;
+      height: 260px;
+      bottom: -80px;
+      left: 10%;
+      background: #3B82F6;
+      opacity: 0.12;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 12px 16px 24px;
+    }
+
+    /* Общий стеклянный стиль */
+    .glass {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Иконки */
+    .icon {
+      width: 18px;
+      height: 18px;
+      display: block;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .icon-sm {
+      width: 15px;
+      height: 15px;
+    }
+
+    .icon-lg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Шапка */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      margin: 0 -4px 16px;
+      border-radius: var(--radius-lg);
+      background: rgba(11, 13, 18, 0.68);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .header-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .header-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .status-pill.online {
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+    }
+
+    .status-pill.offline {
+      color: var(--coral);
+      background: var(--coral-soft);
+      border-color: var(--coral-border);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .status-pill.online .status-dot::after {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      border: 1.5px solid var(--emerald);
+      animation: pulseRing 2s ease-out infinite;
+    }
+
+    .uptime-text {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.93);
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    .icon-btn.spinning .icon {
+      animation: spin 0.75s linear infinite;
+    }
+
+    /* Баннер демо-режима или ошибки */
+    .banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .banner.visible {
+      display: flex;
+    }
+
+    .banner.demo {
+      background: rgba(99, 102, 241, 0.13);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      color: #C7D2FE;
+    }
+
+    .banner.error {
+      background: rgba(239, 68, 68, 0.13);
+      border: 1px solid rgba(239, 68, 68, 0.32);
+      color: #FECACA;
+    }
+
+    .banner-btn {
+      flex-shrink: 0;
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .banner-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Сетка мониторинга 2x2 */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      padding: 14px;
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 104px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .stat-label-row .icon {
+      width: 15px;
+      height: 15px;
+      opacity: 0.72;
+    }
+
+    .stat-value {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-top: 8px;
+      color: var(--text);
+    }
+
+    .stat-value.compact {
+      font-size: 16px;
+    }
+
+    .stat-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .traffic-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .traffic-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .traffic-tag {
+      font-size: 11px;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      color: var(--text-muted);
+    }
+
+    .traffic-rx {
+      color: var(--emerald);
+    }
+
+    .traffic-tx {
+      color: #A5B4FC;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-top: 9px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--indigo), #818CF8);
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
+    }
+
+    .progress-fill.emerald {
+      background: linear-gradient(90deg, #059669, var(--emerald));
+    }
+
+    .progress-fill.warn {
+      background: linear-gradient(90deg, #D97706, var(--amber));
+    }
+
+    .progress-fill.danger {
+      background: linear-gradient(90deg, #DC2626, var(--coral));
+    }
+
+    /* Кнопки */
+    .btn {
+      width: 100%;
+      min-height: 48px;
+      border: none;
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.14s ease, opacity 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-primary.bridge-cta {
+      background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+      color: #0B0D12;
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-primary:active {
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.28);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+
+    .btn-danger {
+      background: var(--coral);
+      color: #FFFFFF;
+      box-shadow: 0 8px 22px rgba(239, 68, 68, 0.28);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .create-btn {
+      min-height: 52px;
+      margin-bottom: 18px;
+      font-size: 15.5px;
+    }
+
+    /* Заголовок секции клиентов и фильтры */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .section-count {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box .search-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 44px 10px 40px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px; /* 16px исключает авто-зум Safari */
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      border-color: var(--indigo-border);
+      background: rgba(255, 255, 255, 0.075);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 4px;
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 10px;
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    /* Segmented control iOS (3 фильтра под 375px) */
+    .segmented {
+      display: grid;
+      grid-template-columns: 0.72fr 1.12fr 1.24fr;
+      padding: 4px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+
+    .seg-btn {
+      min-height: 44px;
+      padding: 5px 6px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.15;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.14s ease;
+    }
+
+    .seg-btn:active {
+      transform: scale(0.96);
+    }
+
+    .seg-btn .seg-count {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      opacity: 0.65;
+    }
+
+    .seg-btn.active {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .seg-btn.seg-bridge.active {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber-light);
+    }
+
+    /* Segmented control выбора маршрута в модалке создания */
+    .route-segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+    }
+
+    .route-opt {
+      min-height: 54px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.14s ease, box-shadow 0.2s ease;
+    }
+
+    .route-opt:active {
+      transform: scale(0.97);
+    }
+
+    .route-opt-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+    }
+
+    .route-opt-sub {
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.72;
+      white-space: nowrap;
+    }
+
+    .route-opt.active[data-route="direct"] {
+      background: var(--blue-soft);
+      border-color: var(--blue-border);
+      color: #DBEAFE;
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .route-opt.active[data-route="bridge"] {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber-light);
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .route-desc {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      line-height: 1.4;
+      background: rgba(59, 130, 246, 0.08);
+      border: 1px solid rgba(96, 165, 250, 0.2);
+      color: #BFDBFE;
+    }
+
+    .route-desc.is-bridge {
+      background: rgba(245, 158, 11, 0.09);
+      border-color: rgba(245, 158, 11, 0.26);
+      color: #FDE68A;
+    }
+
+    .route-desc .mono-ip {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      opacity: 0.92;
+    }
+
+    /* Список клиентов */
+    .clients-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .client-card {
+      padding: 14px;
+      border-radius: var(--radius-lg);
+      animation: fadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: border-color 0.2s ease;
+    }
+
+    .client-card.is-online {
+      border-color: rgba(16, 185, 129, 0.22);
+    }
+
+    .client-card.is-bridge {
+      border-color: rgba(245, 158, 11, 0.24);
+    }
+
+    .client-card.is-bridge.is-online {
+      border-color: rgba(245, 158, 11, 0.34);
+    }
+
+    .client-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .client-identity {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .client-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .client-card.is-online .client-avatar {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--emerald);
+    }
+
+    .client-card.is-bridge .client-avatar {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber-light);
+    }
+
+    .client-name-wrap {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .client-name {
+      font-size: 16px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .client-meta-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      flex-wrap: wrap;
+    }
+
+    .client-ip {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Бейдж маршрута */
+    .route-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 650;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      line-height: 1.3;
+    }
+
+    .route-badge.direct {
+      color: #93C5FD;
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+    }
+
+    .route-badge.bridge {
+      color: var(--amber-light);
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+    }
+
+    .client-traffic {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .client-traffic-main {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .client-traffic-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      white-space: nowrap;
+    }
+
+    .client-status-row {
+      margin-top: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 650;
+      letter-spacing: 0.01em;
+      max-width: 100%;
+    }
+
+    .badge.online {
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .badge.offline {
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    .client-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .act-btn {
+      min-height: 44px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.055);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 0 10px;
+      transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .act-btn:active {
+      transform: scale(0.95);
+    }
+
+    .act-btn.qr {
+      flex: 1.2;
+      background: var(--indigo-soft);
+      border-color: var(--indigo-border);
+      color: #C7D2FE;
+    }
+
+    .act-btn.key {
+      flex: 1;
+    }
+
+    .act-btn.del {
+      width: 44px;
+      flex-shrink: 0;
+      padding: 0;
+      background: var(--coral-soft);
+      border-color: var(--coral-border);
+      color: var(--coral);
+    }
+
+    /* Пустое состояние и скелетон */
+    .empty-state {
+      padding: 32px 20px;
+      border-radius: var(--radius-lg);
+      text-align: center;
+      color: var(--text-secondary);
+    }
+
+    .empty-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      margin: 0 auto 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+    }
+
+    .empty-title {
+      font-size: 15px;
+      font-weight: 650;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .empty-desc {
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .skeleton {
+      height: 146px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.04) 25%, rgba(255, 255, 255, 0.09) 50%, rgba(255, 255, 255, 0.04) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.3s ease-in-out infinite;
+      border: 1px solid var(--border);
+    }
+
+    /* Подвал */
+    .footer-note {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* Модальные окна и Bottom Sheet */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px 12px calc(12px + var(--safe-bottom));
+      background: rgba(4, 6, 10, 0.68);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+
+    .overlay.centered {
+      align-items: center;
+    }
+
+    .overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 420px;
+      max-height: calc(100dvh - 40px - var(--safe-top));
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 26px;
+      padding: 14px 18px 20px;
+      background: var(--glass-modal);
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      transform: translateY(32px) scale(0.98);
+      transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    .overlay.centered .sheet {
+      transform: translateY(14px) scale(0.95);
+    }
+
+    .overlay.open .sheet {
+      transform: translateY(0) scale(1);
+    }
+
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      margin: 0 auto 14px;
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .sheet-title {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .sheet-subtitle {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      line-height: 1.4;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .close-btn:active {
+      transform: scale(0.92);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 7px;
+    }
+
+    .field-label-row .field-label {
+      margin-bottom: 0;
+    }
+
+    .char-counter {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    .char-counter.warn {
+      color: var(--amber-light);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 16px; /* Защита от зума Safari */
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .text-input.with-toggle {
+      padding-right: 48px;
+    }
+
+    .text-input::placeholder {
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+    }
+
+    .text-input:focus {
+      border-color: var(--indigo);
+      background: rgba(255, 255, 255, 0.085);
+    }
+
+    .text-input.is-warn {
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+
+    .toggle-vis {
+      position: absolute;
+      right: 4px;
+      width: 40px;
+      height: 40px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .hint-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .field-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    .hint-row .field-hint {
+      margin-top: 0;
+    }
+
+    .suffix-chip {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      min-height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--amber-border);
+      background: var(--amber-soft);
+      color: var(--amber-light);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.18s ease;
+    }
+
+    .suffix-chip.visible {
+      display: inline-flex;
+    }
+
+    .suffix-chip:active {
+      transform: scale(0.95);
+    }
+
+    .field-warn {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.11);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: var(--amber-light);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .field-warn.visible {
+      display: block;
+    }
+
+    .field-error {
+      font-size: 12.5px;
+      color: #FCA5A5;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .field-error.visible {
+      display: block;
+    }
+
+    .sheet-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .sheet-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 4px 0;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Блок QR */
+    .qr-stage {
+      background: #FFFFFF;
+      border-radius: 22px;
+      padding: 18px;
+      margin: 6px auto 14px;
+      width: fit-content;
+      max-width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+    }
+
+    .qr-render {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 220px;
+      min-height: 220px;
+    }
+
+    .qr-render img,
+    .qr-render canvas {
+      display: block;
+      max-width: 100%;
+      height: auto !important;
+      border-radius: 4px;
+    }
+
+    .qr-caption {
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: #0B0D12;
+      letter-spacing: -0.01em;
+    }
+
+    .qr-fallback {
+      color: #0B0D12;
+      font-size: 13px;
+      text-align: center;
+      max-width: 230px;
+      line-height: 1.45;
+      padding: 16px 8px;
+    }
+
+    /* Просмотр конфига */
+    .config-box {
+      width: 100%;
+      max-height: 280px;
+      overflow: auto;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.55;
+      color: #E2E8F0;
+      white-space: pre;
+      user-select: all;
+      -webkit-user-select: all;
+      margin-bottom: 14px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: calc(14px + var(--safe-top));
+      left: 50%;
+      z-index: 200;
+      transform: translate(-50%, -18px);
+      opacity: 0;
+      pointer-events: none;
+      max-width: calc(100vw - 32px);
+      padding: 11px 16px;
+      border-radius: 999px;
+      background: rgba(17, 24, 39, 0.94);
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .toast.success .toast-dot {
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+
+    .toast.error .toast-dot {
+      background: var(--coral);
+      box-shadow: 0 0 10px var(--coral);
+    }
+
+    .toast-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--indigo);
+      flex-shrink: 0;
+    }
+
+    /* Анимации */
+    @keyframes pulseRing {
+      0% { transform: scale(0.9); opacity: 0.9; }
+      75%, 100% { transform: scale(1.9); opacity: 0; }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 360px) {
+      .seg-btn {
+        font-size: 11px;
+        padding: 5px 4px;
+      }
+      .route-opt-title {
+        font-size: 12.5px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb one"></div>
+    <div class="ambient-orb two"></div>
+    <div class="ambient-orb three"></div>
+  </div>
+
+  <!-- Toast уведомление -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span class="toast-dot"></span>
+    <span id="toastText"></span>
+  </div>
+
+  <main class="app">
+    <!-- Шапка -->
+    <header class="header">
+      <div class="header-info">
+        <h1 class="header-title">France VPN • Paris</h1>
+        <div class="header-meta">
+          <span id="serverStatusPill" class="status-pill offline">
+            <span class="status-dot"></span>
+            <span id="serverStatusText">Offline</span>
+          </span>
+          <span id="uptimeText" class="uptime-text">Uptime —</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="refreshBtn" class="icon-btn" type="button" aria-label="Обновить данные">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+            <path d="M21 3v6h-6"/>
+          </svg>
+        </button>
+        <button id="settingsBtn" class="icon-btn" type="button" aria-label="Настройки подключения">
+          <svg class="icon" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Баннеры статуса -->
+    <div id="demoBanner" class="banner demo">
+      <span>Демо-режим: показаны тестовые данные</span>
+      <button id="exitDemoBtn" class="banner-btn" type="button">Сервер</button>
+    </div>
+
+    <div id="errorBanner" class="banner error">
+      <span id="errorBannerText">Нет связи с сервером</span>
+      <button id="retryBannerBtn" class="banner-btn" type="button">Повтор</button>
+    </div>
+
+    <!-- Мониторинг железа 2x2 -->
+    <section class="stats-grid" aria-label="Мониторинг сервера">
+      <div class="stat-card glass">
+        <div class="stat-label-row">
+          <span>CPU Load</span>
+          <svg class="icon" viewBox="0 0 24 24">
+            <rect x="6" y="6" width="12" height="12" rx="2"/>
+            <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>
+          </svg>
+        </div>
+        <div id="cpuValue" class="stat-value">—%</div>
+        <div class="progress-track">
+          <div id="cpuBar" class="progress-fill emerald"></div>
+        </div>
+      </div>
+
+      <div class="stat-card glass">
+        <div class="stat-label-row">
+          <span>RAM</span>
+          <svg class="icon" viewBox="0 0 24 24">
+            <rect x="3" y="7" width="18" height="10" rx="2"/>
+            <path d="M7 11v2M11 11v2M15 11v2"/>
+          </svg>
+        </div>
+        <div id="ramValue" class="stat-value compact">— / — ГБ</div>
+        <div class="progress-track">
+          <div id="ramBar" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="stat-card glass">
+        <div class="stat-label-row">
+          <span>Трафик</span>
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M7 10l5-5 5 5"/>
+            <path d="M12 5v14"/>
+            <path d="M17 14l-5 5-5-5" opacity="0.45"/>
+          </svg>
+        </div>
+        <div class="traffic-lines">
+          <div class="traffic-row">
+            <span class="traffic-tag">Скачано</span>
+            <span id="totalRx" class="traffic-rx">— ГБ</span>
+          </div>
+          <div class="traffic-row">
+            <span class="traffic-tag">Отдано</span>
+            <span id="totalTx" class="traffic-tx">— ГБ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-card glass">
+        <div class="stat-label-row">
+          <span>Онлайн сейчас</span>
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <div id="onlineCountValue" class="stat-value">— / —</div>
+        <div id="onlineCountSub" class="stat-sub">активных устройств</div>
+      </div>
+    </section>
+
+    <!-- Кнопка создания нового ключа -->
+    <button id="openCreateBtn" class="btn btn-primary create-btn" type="button">
+      <svg class="icon icon-lg" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14"/>
+      </svg>
+      <span>Создать новый ключ</span>
+    </button>
+
+    <!-- Клиенты -->
+    <section aria-label="Список клиентов">
+      <div class="section-header">
+        <h2 class="section-title">Устройства AmneziaWG</h2>
+        <span id="listSummary" class="section-count">0</span>
+      </div>
+
+      <div class="controls">
+        <div class="search-box">
+          <svg class="icon icon-sm search-icon" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M21 21l-4.35-4.35"/>
+          </svg>
+          <input id="searchInput" class="search-input" type="search" inputmode="search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Поиск по имени или IP...">
+          <button id="searchClearBtn" class="search-clear" type="button" aria-label="Очистить поиск">
+            <svg class="icon icon-sm" viewBox="0 0 24 24">
+              <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="segmented" role="tablist" aria-label="Фильтр устройств">
+          <button id="filterAllBtn" class="seg-btn active" type="button" role="tab" aria-selected="true">
+            <span>Все</span>
+            <span id="countAll" class="seg-count">0</span>
+          </button>
+          <button id="filterOnlineBtn" class="seg-btn" type="button" role="tab" aria-selected="false">
+            <span>Только онлайн</span>
+            <span id="countOnline" class="seg-count">0</span>
+          </button>
+          <button id="filterBridgeBtn" class="seg-btn seg-bridge" type="button" role="tab" aria-selected="false">
+            <span>🛡️ От глушилок</span>
+            <span id="countBridge" class="seg-count">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="clientsList" class="clients-list"></div>
+    </section>
+
+    <div id="lastUpdated" class="footer-note">AmneziaWG Control Panel</div>
+  </main>
+
+  <!-- Модальное окно настроек / авторизации -->
+  <div id="settingsModal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <h3 id="settingsTitle" class="sheet-title">Подключение к серверу</h3>
+          <p class="sheet-subtitle">URL и токен хранятся только локально в браузере (localStorage).</p>
+        </div>
+        <button id="closeSettingsBtn" class="close-btn" type="button" aria-label="Закрыть">
+          <svg class="icon icon-sm" viewBox="0 0 24 24">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="settingsForm" novalidate>
+        <div class="field">
+          <label class="field-label" for="apiUrlInput">API URL сервера</label>
+          <input id="apiUrlInput" class="text-input" type="url" inputmode="url" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="https://xxx.trycloudflare.com">
+          <p class="field-hint">Например: https://xxx.trycloudflare.com или http://IP:PORT</p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="apiTokenInput">Bearer-токен доступа</label>
+          <div class="input-wrap">
+            <input id="apiTokenInput" class="text-input with-toggle" type="password" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Введите секретный токен">
+            <button id="toggleTokenBtn" class="toggle-vis" type="button" aria-label="Показать или скрыть токен">
+              <svg id="eyeIcon" class="icon" viewBox="0 0 24 24">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+          <p id="settingsError" class="field-error"></p>
+        </div>
+
+        <div class="sheet-actions">
+          <button id="saveSettingsBtn" class="btn btn-primary" type="submit">Сохранить и подключиться</button>
+          <div class="divider">или</div>
+          <button id="demoModeBtn" class="btn btn-secondary" type="button">Демо-режим (без сервера)</button>
+          <button id="resetSettingsBtn" class="btn btn-ghost" type="button" style="display:none;">Очистить сохранённые данные</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bottom Sheet создания нового клиента -->
+  <div id="createModal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="createTitle">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <h3 id="createTitle" class="sheet-title">Новый ключ AmneziaWG</h3>
+          <p class="sheet-subtitle">Выберите маршрут и укажите имя устройства латиницей.</p>
+        </div>
+        <button id="closeCreateBtn" class="close-btn" type="button" aria-label="Закрыть">
+          <svg class="icon icon-sm" viewBox="0 0 24 24">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="createForm" novalidate>
+        <div class="field">
+          <span class="field-label">Тип маршрута</span>
+          <div class="route-segmented" role="radiogroup" aria-label="Тип маршрута">
+            <button id="routeDirectBtn" class="route-opt active" type="button" role="radio" aria-checked="true" data-route="direct">
+              <span class="route-opt-title">🇫🇷 Париж</span>
+              <span class="route-opt-sub">Основной</span>
+            </button>
+            <button id="routeBridgeBtn" class="route-opt" type="button" role="radio" aria-checked="false" data-route="bridge">
+              <span class="route-opt-title">🛡️ Москва Мост</span>
+              <span class="route-opt-sub">От глушилок</span>
+            </button>
+          </div>
+          <div id="routeDesc" class="route-desc">
+            Прямой безлимитный канал на каждый день (<span class="mono-ip">185.199.71.172</span>).
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label" for="newClientName">Имя клиента</label>
+            <span id="nameCounter" class="char-counter">0 / 15</span>
+          </div>
+          <input id="newClientName" class="text-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="32" placeholder="Например: drug_phone">
+          <div class="hint-row">
+            <p id="nameHint" class="field-hint">Символы: a–z, A–Z, 0–9, _ и -</p>
+            <button id="addMskSuffixBtn" class="suffix-chip" type="button">+ _msk</button>
+          </div>
+          <p id="nameLengthWarn" class="field-warn">Длиннее 15 символов: для Android перед импортом файла .conf нужно будет переименовать его в короткое имя</p>
+          <p id="createError" class="field-error"></p>
+        </div>
+
+        <div class="sheet-actions">
+          <button id="generateClientBtn" class="btn btn-primary" type="submit">Сгенерировать</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Модальное окно QR-кода -->
+  <div id="qrModal" class="overlay centered" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div>
+          <h3 id="qrTitle" class="sheet-title">QR-код</h3>
+          <p id="qrSubtitle" class="sheet-subtitle">Отсканируйте в приложении AmneziaWG</p>
+        </div>
+        <button id="closeQrBtn" class="close-btn" type="button" aria-label="Закрыть">
+          <svg class="icon icon-sm" viewBox="0 0 24 24">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="qr-stage">
+        <div id="qrRenderBox" class="qr-render"></div>
+        <div id="qrCaption" class="qr-caption"></div>
+      </div>
+
+      <div class="sheet-actions">
+        <button id="saveQrBtn" class="btn btn-primary" type="button">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <path d="M7 10l5 5 5-5"/>
+            <path d="M12 15V3"/>
+          </svg>
+          <span>Сохранить картинку</span>
+        </button>
+        <div class="sheet-row">
+          <button id="qrCopyKeyBtn" class="btn btn-secondary" type="button">Копировать ключ</button>
+          <button id="qrViewKeyBtn" class="btn btn-secondary" type="button">Показать текст</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно просмотра ключа -->
+  <div id="keyModal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="keyTitle">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <h3 id="keyTitle" class="sheet-title">Конфигурация</h3>
+          <p id="keySubtitle" class="sheet-subtitle">Ключ автоматически скопирован в буфер обмена</p>
+        </div>
+        <button id="closeKeyBtn" class="close-btn" type="button" aria-label="Закрыть">
+          <svg class="icon icon-sm" viewBox="0 0 24 24">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <pre id="configText" class="config-box"></pre>
+
+      <div class="sheet-actions">
+        <button id="copyConfigAgainBtn" class="btn btn-primary" type="button">
+          <svg class="icon" viewBox="0 0 24 24">
+            <rect x="9" y="9" width="13" height="13" rx="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span>Скопировать ключ</span>
+        </button>
+        <div class="sheet-row">
+          <button id="downloadConfBtn" class="btn btn-secondary" type="button">Скачать .conf</button>
+          <button id="keyOpenQrBtn" class="btn btn-secondary" type="button">Открыть QR</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно подтверждения удаления -->
+  <div id="confirmDeleteModal" class="overlay centered" role="dialog" aria-modal="true" aria-labelledby="deleteTitle">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div>
+          <h3 id="deleteTitle" class="sheet-title">Удалить клиента?</h3>
+          <p id="deleteMessage" class="sheet-subtitle"></p>
+        </div>
+      </div>
+      <div class="sheet-actions">
+        <div class="sheet-row">
+          <button id="cancelDeleteBtn" class="btn btn-secondary" type="button">Отмена</button>
+          <button id="confirmDeleteBtn" class="btn btn-danger" type="button">Удалить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const STORAGE_KEYS = {
+        url: 'awg_api_url',
+        token: 'awg_api_token',
+        demo: 'awg_demo_mode'
+      };
+
+      const ONLINE_THRESHOLD_SEC = 180;
+      const AUTO_REFRESH_MS = 15000;
+      const ANDROID_NAME_WARN_LEN = 15;
+      const NAME_REGEX = /^[a-zA-Z0-9_-]{2,32}$/;
+      const BRIDGE_ENDPOINT = '89.169.137.18:51820';
+      const DIRECT_ENDPOINT = '185.199.71.172:51820';
+
+      const state = {
+        apiUrl: '',
+        token: '',
+        demoMode: false,
+        connected: false,
+        loading: false,
+        data: null,
+        search: '',
+        filter: 'all', // 'all' | 'online' | 'bridge'
+        createType: 'direct', // 'direct' | 'bridge'
+        autoAddedMsk: false,
+        activeClientName: '',
+        activeClientType: 'direct',
+        activeConfig: '',
+        pendingDeleteName: '',
+        refreshTimer: null,
+        toastTimer: null,
+        demoConfigs: new Map(),
+        demoStatus: null
+      };
+
+      // Утилита выборки DOM
+      const $ = (id) => document.getElementById(id);
+
+      const els = {
+        serverStatusPill: $('serverStatusPill'),
+        serverStatusText: $('serverStatusText'),
+        uptimeText: $('uptimeText'),
+        refreshBtn: $('refreshBtn'),
+        settingsBtn: $('settingsBtn'),
+        demoBanner: $('demoBanner'),
+        exitDemoBtn: $('exitDemoBtn'),
+        errorBanner: $('errorBanner'),
+        errorBannerText: $('errorBannerText'),
+        retryBannerBtn: $('retryBannerBtn'),
+        cpuValue: $('cpuValue'),
+        cpuBar: $('cpuBar'),
+        ramValue: $('ramValue'),
+        ramBar: $('ramBar'),
+        totalRx: $('totalRx'),
+        totalTx: $('totalTx'),
+        onlineCountValue: $('onlineCountValue'),
+        onlineCountSub: $('onlineCountSub'),
+        openCreateBtn: $('openCreateBtn'),
+        listSummary: $('listSummary'),
+        searchInput: $('searchInput'),
+        searchClearBtn: $('searchClearBtn'),
+        filterAllBtn: $('filterAllBtn'),
+        filterOnlineBtn: $('filterOnlineBtn'),
+        filterBridgeBtn: $('filterBridgeBtn'),
+        countAll: $('countAll'),
+        countOnline: $('countOnline'),
+        countBridge: $('countBridge'),
+        clientsList: $('clientsList'),
+        lastUpdated: $('lastUpdated'),
+        toast: $('toast'),
+        toastText: $('toastText'),
+        // Настройки
+        settingsModal: $('settingsModal'),
+        closeSettingsBtn: $('closeSettingsBtn'),
+        settingsForm: $('settingsForm'),
+        apiUrlInput: $('apiUrlInput'),
+        apiTokenInput: $('apiTokenInput'),
+        toggleTokenBtn: $('toggleTokenBtn'),
+        eyeIcon: $('eyeIcon'),
+        settingsError: $('settingsError'),
+        saveSettingsBtn: $('saveSettingsBtn'),
+        demoModeBtn: $('demoModeBtn'),
+        resetSettingsBtn: $('resetSettingsBtn'),
+        // Создание
+        createModal: $('createModal'),
+        closeCreateBtn: $('closeCreateBtn'),
+        createForm: $('createForm'),
+        routeDirectBtn: $('routeDirectBtn'),
+        routeBridgeBtn: $('routeBridgeBtn'),
+        routeDesc: $('routeDesc'),
+        newClientName: $('newClientName'),
+        nameCounter: $('nameCounter'),
+        nameHint: $('nameHint'),
+        addMskSuffixBtn: $('addMskSuffixBtn'),
+        nameLengthWarn: $('nameLengthWarn'),
+        createError: $('createError'),
+        generateClientBtn: $('generateClientBtn'),
+        // QR
+        qrModal: $('qrModal'),
+        qrTitle: $('qrTitle'),
+        qrSubtitle: $('qrSubtitle'),
+        closeQrBtn: $('closeQrBtn'),
+        qrRenderBox: $('qrRenderBox'),
+        qrCaption: $('qrCaption'),
+        saveQrBtn: $('saveQrBtn'),
+        qrCopyKeyBtn: $('qrCopyKeyBtn'),
+        qrViewKeyBtn: $('qrViewKeyBtn'),
+        // Ключ
+        keyModal: $('keyModal'),
+        keyTitle: $('keyTitle'),
+        keySubtitle: $('keySubtitle'),
+        closeKeyBtn: $('closeKeyBtn'),
+        configText: $('configText'),
+        copyConfigAgainBtn: $('copyConfigAgainBtn'),
+        downloadConfBtn: $('downloadConfBtn'),
+        keyOpenQrBtn: $('keyOpenQrBtn'),
+        // Удаление
+        confirmDeleteModal: $('confirmDeleteModal'),
+        deleteMessage: $('deleteMessage'),
+        cancelDeleteBtn: $('cancelDeleteBtn'),
+        confirmDeleteBtn: $('confirmDeleteBtn')
+      };
+
+      // Безопасное экранирование HTML
+      function escapeHtml(value) {
+        return String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Определение маршрута клиента
+      function isBridgeClient(client) {
+        if (!client) return false;
+        return (
+          client.type === 'bridge' ||
+          String(client.name || '').toLowerCase().endsWith('_msk')
+        );
+      }
+
+      function getClientTypeByName(name) {
+        const found = state.data && Array.isArray(state.data.clients)
+          ? state.data.clients.find((c) => c.name === name)
+          : null;
+        if (found) return isBridgeClient(found) ? 'bridge' : 'direct';
+        return String(name || '').toLowerCase().endsWith('_msk') ? 'bridge' : 'direct';
+      }
+
+      function renderRouteBadgeHtml(type) {
+        if (type === 'bridge') {
+          return '<span class="route-badge bridge">🛡️ Москва Мост</span>';
+        }
+        return '<span class="route-badge direct">🇫🇷 Париж</span>';
+      }
+
+      // Лёгкая вибрация (где поддерживается)
+      function haptic(ms = 10) {
+        try {
+          if (navigator.vibrate) navigator.vibrate(ms);
+        } catch (_) {}
+      }
+
+      // Всплывающее уведомление (Toast)
+      function showToast(message, type = 'success') {
+        clearTimeout(state.toastTimer);
+        els.toastText.textContent = message;
+        els.toast.className = `toast ${type} show`;
+        state.toastTimer = setTimeout(() => {
+          els.toast.classList.remove('show');
+        }, 2400);
+      }
+
+      // Управление модальными окнами
+      function openModal(modalEl) {
+        modalEl.classList.add('open');
+        document.body.classList.add('modal-open');
+      }
+
+      function closeModal(modalEl) {
+        modalEl.classList.remove('open');
+        if (!document.querySelector('.overlay.open')) {
+          document.body.classList.remove('modal-open');
+        }
+      }
+
+      function closeAllModals() {
+        document.querySelectorAll('.overlay.open').forEach((el) => el.classList.remove('open'));
+        document.body.classList.remove('modal-open');
+      }
+
+      // Нормализация URL API
+      function normalizeUrl(raw) {
+        return raw.trim().replace(/\/+$/, '');
+      }
+
+      // Загрузка и сохранение настроек только в localStorage
+      function loadSettings() {
+        try {
+          state.apiUrl = normalizeUrl(localStorage.getItem(STORAGE_KEYS.url) || '');
+          state.token = (localStorage.getItem(STORAGE_KEYS.token) || '').trim();
+          state.demoMode = localStorage.getItem(STORAGE_KEYS.demo) === 'true';
+        } catch (_) {
+          state.apiUrl = '';
+          state.token = '';
+          state.demoMode = false;
+        }
+      }
+
+      function saveConnection(url, token) {
+        state.apiUrl = normalizeUrl(url);
+        state.token = token.trim();
+        state.demoMode = false;
+        localStorage.setItem(STORAGE_KEYS.url, state.apiUrl);
+        localStorage.setItem(STORAGE_KEYS.token, state.token);
+        localStorage.removeItem(STORAGE_KEYS.demo);
+      }
+
+      function enableDemoMode() {
+        state.demoMode = true;
+        localStorage.setItem(STORAGE_KEYS.demo, 'true');
+        if (!state.demoStatus) initDemoData();
+      }
+
+      function clearSavedSettings() {
+        localStorage.removeItem(STORAGE_KEYS.url);
+        localStorage.removeItem(STORAGE_KEYS.token);
+        localStorage.removeItem(STORAGE_KEYS.demo);
+        state.apiUrl = '';
+        state.token = '';
+        state.demoMode = false;
+        state.data = null;
+        state.connected = false;
+      }
+
+      // Форматирование демо-конфига AmneziaWG (фиктивные плейсхолдер-ключи)
+      function buildDemoConfig(ip, type = 'direct') {
+        const randB64 = (seed) => {
+          const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+          let out = '';
+          for (let i = 0; i < 43; i++) {
+            out += chars[(seed * (i + 7) + i * 13) % chars.length];
+          }
+          return out + '=';
+        };
+        const num = Number(ip.split('.').pop() || 2);
+        const endpoint = type === 'bridge' ? BRIDGE_ENDPOINT : DIRECT_ENDPOINT;
+        return [
+          '[Interface]',
+          `PrivateKey = ${randB64(num + (type === 'bridge' ? 37 : 11))}`,
+          `Address = ${ip}/32`,
+          'DNS = 1.1.1.1, 1.0.0.1',
+          'Jc = 4',
+          'Jmin = 40',
+          'Jmax = 70',
+          'S1 = 38',
+          'S2 = 64',
+          'H1 = 124859123',
+          'H2 = 849102341',
+          'H3 = 519283746',
+          'H4 = 982341255',
+          '',
+          '[Peer]',
+          `PublicKey = ${randB64(type === 'bridge' ? 88 : 99)}`,
+          `PresharedKey = ${randB64(num + 53)}`,
+          'AllowedIPs = 0.0.0.0/0, ::/0',
+          `Endpoint = ${endpoint}`,
+          'PersistentKeepalive = 25'
+        ].join('\n');
+      }
+
+      function initDemoData() {
+        state.demoStatus = {
+          cpu_percent: 4.6,
+          ram_used_mb: 512,
+          ram_total_mb: 1962,
+          uptime: '14d 07h 22m',
+          total_rx_gb: 3.42,
+          total_tx_gb: 28.15,
+          clients: [
+            { name: 'ya_phone', ip: '10.9.9.2', type: 'direct', online: true, last_handshake_sec: 14, rx_mb: 312.4, tx_mb: 2480.8 },
+            { name: 'ya_phone_msk', ip: '10.9.9.3', type: 'bridge', online: true, last_handshake_sec: 29, rx_mb: 94.6, tx_mb: 618.2 },
+            { name: 'ilnar_phone', ip: '10.9.9.4', type: 'direct', online: true, last_handshake_sec: 68, rx_mb: 148.9, tx_mb: 1124.2 },
+            { name: 'papa_phone_msk', ip: '10.9.9.5', type: 'bridge', online: false, last_handshake_sec: 7420, rx_mb: 221.5, tx_mb: 1840.0 },
+            { name: 'macbook_air', ip: '10.9.9.6', type: 'direct', online: false, last_handshake_sec: 43800, rx_mb: 1295.6, tx_mb: 14890.4 }
+          ]
+        };
+        state.demoConfigs.clear();
+        state.demoStatus.clients.forEach((c) => {
+          state.demoConfigs.set(c.name, buildDemoConfig(c.ip, c.type));
+        });
+      }
+
+      function getNextDemoIp() {
+        const used = new Set(
+          state.demoStatus.clients.map((c) => Number(String(c.ip).split('.').pop()))
+        );
+        for (let i = 2; i < 255; i++) {
+          if (!used.has(i)) return `10.9.9.${i}`;
+        }
+        return '10.9.9.200';
+      }
+
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+      // REST API клиент
+      async function apiFetch(path, options = {}) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 12000);
+        try {
+          const headers = {
+            Authorization: `Bearer ${state.token}`,
+            ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+            ...(options.headers || {})
+          };
+          const res = await fetch(`${state.apiUrl}${path}`, {
+            ...options,
+            headers,
+            signal: controller.signal
+          });
+
+          let payload = null;
+          const text = await res.text();
+          if (text) {
+            try {
+              payload = JSON.parse(text);
+            } catch (_) {
+              payload = { raw: text };
+            }
+          }
+
+          if (!res.ok) {
+            const serverMsg = payload && (payload.error || payload.detail || payload.message);
+            const err = new Error(serverMsg || `HTTP ${res.status}`);
+            err.status = res.status;
+            throw err;
+          }
+
+          return payload;
+        } catch (err) {
+          if (err.name === 'AbortError') {
+            throw new Error('Превышено время ожидания сервера');
+          }
+          throw err;
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      async function apiGetStatus() {
+        if (state.demoMode) {
+          await sleep(220);
+          const base = state.demoStatus;
+          base.cpu_percent = Math.max(1.2, Math.min(28, Number((base.cpu_percent + (Math.random() - 0.5) * 1.4).toFixed(1))));
+          base.ram_used_mb = Math.max(410, Math.min(920, Math.round(base.ram_used_mb + (Math.random() - 0.5) * 14)));
+          base.clients.forEach((c) => {
+            if (typeof c.last_handshake_sec === 'number' && c.last_handshake_sec < ONLINE_THRESHOLD_SEC) {
+              c.last_handshake_sec = Math.max(5, Math.min(155, Math.round(c.last_handshake_sec + (Math.random() * 16 - 6))));
+              c.rx_mb = Number((c.rx_mb + Math.random() * 0.6).toFixed(1));
+              c.tx_mb = Number((c.tx_mb + Math.random() * 1.8).toFixed(1));
+            }
+          });
+          return JSON.parse(JSON.stringify(base));
+        }
+        return apiFetch('/api/status', { method: 'GET' });
+      }
+
+      async function apiGetClientConfig(name) {
+        if (state.demoMode) {
+          await sleep(140);
+          const cfg = state.demoConfigs.get(name);
+          if (!cfg) throw new Error('Клиент не найден');
+          return { name, config: cfg };
+        }
+        return apiFetch(`/api/client/${encodeURIComponent(name)}`, { method: 'GET' });
+      }
+
+      async function apiCreateClient(name, type = 'direct') {
+        if (state.demoMode) {
+          await sleep(320);
+          if (state.demoStatus.clients.some((c) => c.name.toLowerCase() === name.toLowerCase())) {
+            throw new Error('Клиент с таким именем уже существует');
+          }
+          const ip = getNextDemoIp();
+          const normalizedType = type === 'bridge' ? 'bridge' : 'direct';
+          const config = buildDemoConfig(ip, normalizedType);
+          state.demoStatus.clients.unshift({
+            name,
+            ip,
+            type: normalizedType,
+            online: false,
+            last_handshake_sec: null,
+            rx_mb: 0,
+            tx_mb: 0
+          });
+          state.demoConfigs.set(name, config);
+          return { name, type: normalizedType, config };
+        }
+        return apiFetch('/api/client', {
+          method: 'POST',
+          body: JSON.stringify({ name, type })
+        });
+      }
+
+      async function apiDeleteClient(name) {
+        if (state.demoMode) {
+          await sleep(220);
+          state.demoStatus.clients = state.demoStatus.clients.filter((c) => c.name !== name);
+          state.demoConfigs.delete(name);
+          return { status: 'deleted' };
+        }
+        return apiFetch(`/api/client/${encodeURIComponent(name)}`, {
+          method: 'DELETE'
+        });
+      }
+
+      // Форматирование данных
+      function formatGb(val) {
+        const num = Number(val);
+        if (!Number.isFinite(num) || num < 0) return '0.0 ГБ';
+        return `${num < 10 ? num.toFixed(2) : num.toFixed(1)} ГБ`;
+      }
+
+      function formatMbAuto(mb) {
+        const num = Number(mb);
+        if (!Number.isFinite(num) || num <= 0) return '0 МБ';
+        if (num >= 1024) {
+          const gb = num / 1024;
+          return `${gb < 10 ? gb.toFixed(2) : gb.toFixed(1)} ГБ`;
+        }
+        return `${num < 10 ? num.toFixed(1) : Math.round(num)} МБ`;
+      }
+
+      function isClientOnline(client) {
+        if (
+          typeof client.last_handshake_sec === 'number' &&
+          Number.isFinite(client.last_handshake_sec) &&
+          client.last_handshake_sec >= 0
+        ) {
+          return client.last_handshake_sec < ONLINE_THRESHOLD_SEC;
+        }
+        return Boolean(client.online);
+      }
+
+      function formatHandshake(sec) {
+        if (typeof sec !== 'number' || !Number.isFinite(sec) || sec < 0) {
+          return 'Не подключался';
+        }
+        const s = Math.floor(sec);
+        if (s < 60) return `${s} сек назад`;
+        if (s < 3600) return `${Math.floor(s / 60)} мин назад`;
+        if (s < 86400) return `${Math.floor(s / 3600)} ч назад`;
+        return `${Math.floor(s / 86400)} д назад`;
+      }
+
+      function setBarColor(el, percent, defaultClass = '') {
+        el.className = 'progress-fill';
+        if (percent >= 85) {
+          el.classList.add('danger');
+        } else if (percent >= 65) {
+          el.classList.add('warn');
+        } else if (defaultClass) {
+          el.classList.add(defaultClass);
+        }
+      }
+
+      // Обновление UI переключателя фильтра
+      function setFilterUI(nextFilter) {
+        state.filter = nextFilter;
+        const map = {
+          all: els.filterAllBtn,
+          online: els.filterOnlineBtn,
+          bridge: els.filterBridgeBtn
+        };
+        Object.entries(map).forEach(([key, btn]) => {
+          const active = key === nextFilter;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+      }
+
+      // Обновление UI выбора маршрута и счётчика имени в модалке создания
+      function updateNameFieldFeedback() {
+        const val = els.newClientName.value;
+        const len = val.length;
+        const isWarn = len > ANDROID_NAME_WARN_LEN;
+        const isBridge = state.createType === 'bridge';
+
+        els.nameCounter.textContent = `${len} / ${ANDROID_NAME_WARN_LEN}`;
+        els.nameCounter.classList.toggle('warn', isWarn);
+        els.newClientName.classList.toggle('is-warn', isWarn);
+        els.nameLengthWarn.classList.toggle('visible', isWarn);
+
+        const trimmed = val.trim().toLowerCase();
+        const showSuffixChip = isBridge && !trimmed.endsWith('_msk') && len <= 28;
+        els.addMskSuffixBtn.classList.toggle('visible', showSuffixChip);
+      }
+
+      function setCreateRouteUI(route) {
+        const prev = state.createType;
+        state.createType = route === 'bridge' ? 'bridge' : 'direct';
+        const isBridge = state.createType === 'bridge';
+
+        els.routeDirectBtn.classList.toggle('active', !isBridge);
+        els.routeDirectBtn.setAttribute('aria-checked', !isBridge ? 'true' : 'false');
+        els.routeBridgeBtn.classList.toggle('active', isBridge);
+        els.routeBridgeBtn.setAttribute('aria-checked', isBridge ? 'true' : 'false');
+
+        els.routeDesc.classList.toggle('is-bridge', isBridge);
+        if (isBridge) {
+          els.routeDesc.innerHTML = 'Резервный маршрут Москва Мост → Париж (<span class="mono-ip">89.169.137.18 → 185.199.71.172</span>) для обхода «белых списков» операторов.';
+          els.newClientName.placeholder = 'Например: papa_phone_msk';
+          els.nameHint.textContent = 'Рекомендуется суффикс _msk для резервного ключа';
+          els.generateClientBtn.classList.add('bridge-cta');
+
+          // Мягко добавляем _msk при переключении, если имя уже введено без него
+          const raw = els.newClientName.value.trim();
+          if (prev === 'direct' && raw && !raw.toLowerCase().endsWith('_msk') && raw.length + 4 <= 32) {
+            els.newClientName.value = `${raw}_msk`;
+            state.autoAddedMsk = true;
+          }
+        } else {
+          els.routeDesc.innerHTML = 'Прямой безлимитный канал на каждый день (<span class="mono-ip">185.199.71.172</span>).';
+          els.newClientName.placeholder = 'Например: drug_phone';
+          els.nameHint.textContent = 'Символы: a–z, A–Z, 0–9, _ и -';
+          els.generateClientBtn.classList.remove('bridge-cta');
+
+          // Убираем автоматически подставленный _msk при возврате на основной маршрут
+          const raw = els.newClientName.value.trim();
+          if (prev === 'bridge' && state.autoAddedMsk && raw.toLowerCase().endsWith('_msk')) {
+            els.newClientName.value = raw.slice(0, -4);
+            state.autoAddedMsk = false;
+          }
+        }
+
+        els.createError.classList.remove('visible');
+        updateNameFieldFeedback();
+      }
+
+      // Отрисовка скелетона
+      function renderSkeletons() {
+        els.clientsList.innerHTML = '<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>';
+      }
+
+      // Обновление статуса сервера в шапке
+      function setServerOnline(online) {
+        state.connected = online;
+        els.serverStatusPill.classList.toggle('online', online);
+        els.serverStatusPill.classList.toggle('offline', !online);
+        els.serverStatusText.textContent = online ? 'Online' : 'Offline';
+      }
+
+      // Отрисовка дашборда
+      function renderDashboard() {
+        els.demoBanner.classList.toggle('visible', state.demoMode);
+
+        if (!state.data) {
+          els.cpuValue.textContent = '—%';
+          els.cpuBar.style.width = '0%';
+          els.ramValue.textContent = '— / — ГБ';
+          els.ramBar.style.width = '0%';
+          els.totalRx.textContent = '— ГБ';
+          els.totalTx.textContent = '— ГБ';
+          els.onlineCountValue.textContent = '— / —';
+          els.uptimeText.textContent = 'Uptime —';
+          els.countAll.textContent = '0';
+          els.countOnline.textContent = '0';
+          els.countBridge.textContent = '0';
+          renderClients();
+          return;
+        }
+
+        const d = state.data;
+        const cpu = Math.max(0, Math.min(100, Number(d.cpu_percent) || 0));
+        els.cpuValue.textContent = `${cpu.toFixed(1)}%`;
+        els.cpuBar.style.width = `${cpu}%`;
+        setBarColor(els.cpuBar, cpu, 'emerald');
+
+        const ramUsedMb = Math.max(0, Number(d.ram_used_mb) || 0);
+        const ramTotalMb = Math.max(0, Number(d.ram_total_mb) || 0);
+        const ramPct = ramTotalMb > 0 ? Math.min(100, (ramUsedMb / ramTotalMb) * 100) : 0;
+        const ramUsedGb = (ramUsedMb / 1024).toFixed(2);
+        const ramTotalGb = (ramTotalMb / 1024).toFixed(2);
+        els.ramValue.textContent = `${ramUsedGb} / ${ramTotalGb} ГБ`;
+        els.ramBar.style.width = `${ramPct}%`;
+        setBarColor(els.ramBar, ramPct);
+
+        els.totalRx.textContent = formatGb(d.total_rx_gb);
+        els.totalTx.textContent = formatGb(d.total_tx_gb);
+        els.uptimeText.textContent = d.uptime ? `Uptime ${d.uptime}` : 'Uptime —';
+
+        const clients = Array.isArray(d.clients) ? d.clients : [];
+        const onlineTotal = clients.filter(isClientOnline).length;
+        const bridgeTotal = clients.filter(isBridgeClient).length;
+
+        els.onlineCountValue.textContent = `${onlineTotal} / ${clients.length}`;
+        els.onlineCountSub.textContent = onlineTotal === 1 ? 'активное устройство' : 'активных устройств';
+
+        els.countAll.textContent = String(clients.length);
+        els.countOnline.textContent = String(onlineTotal);
+        els.countBridge.textContent = String(bridgeTotal);
+
+        renderClients();
+      }
+
+      function renderClients() {
+        const clients = state.data && Array.isArray(state.data.clients) ? state.data.clients : [];
+
+        if (!state.data && !state.demoMode && (!state.apiUrl || !state.token)) {
+          els.listSummary.textContent = '0';
+          els.clientsList.innerHTML = `
+            <div class="empty-state glass">
+              <div class="empty-icon">
+                <svg class="icon icon-lg" viewBox="0 0 24 24">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+              </div>
+              <div class="empty-title">Подключите сервер</div>
+              <div class="empty-desc">Укажите API URL и Bearer-токен или включите демо-режим для проверки интерфейса.</div>
+              <button class="btn btn-primary" type="button" data-action="open-settings">Настроить подключение</button>
+            </div>
+          `;
+          return;
+        }
+
+        const q = state.search.trim().toLowerCase();
+        const filtered = clients
+          .filter((c) => {
+            if (state.filter === 'online' && !isClientOnline(c)) return false;
+            if (state.filter === 'bridge' && !isBridgeClient(c)) return false;
+            if (!q) return true;
+            return (
+              String(c.name || '').toLowerCase().includes(q) ||
+              String(c.ip || '').toLowerCase().includes(q)
+            );
+          })
+          .sort((a, b) => {
+            const ao = isClientOnline(a) ? 0 : 1;
+            const bo = isClientOnline(b) ? 0 : 1;
+            if (ao !== bo) return ao - bo;
+            return String(a.name).localeCompare(String(b.name));
+          });
+
+        els.listSummary.textContent = `${filtered.length} из ${clients.length}`;
+
+        if (clients.length === 0) {
+          els.clientsList.innerHTML = `
+            <div class="empty-state glass">
+              <div class="empty-icon">
+                <svg class="icon icon-lg" viewBox="0 0 24 24">
+                  <path d="M12 5v14M5 12h14"/>
+                </svg>
+              </div>
+              <div class="empty-title">Пока нет ключей</div>
+              <div class="empty-desc">Создайте первого клиента AmneziaWG, чтобы получить QR-код и конфиг.</div>
+              <button class="btn btn-primary" type="button" data-action="open-create">Создать новый ключ</button>
+            </div>
+          `;
+          return;
+        }
+
+        if (filtered.length === 0) {
+          els.clientsList.innerHTML = `
+            <div class="empty-state glass">
+              <div class="empty-icon">
+                <svg class="icon icon-lg" viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="7"/>
+                  <path d="M21 21l-4.35-4.35"/>
+                </svg>
+              </div>
+              <div class="empty-title">Ничего не найдено</div>
+              <div class="empty-desc">${state.filter === 'bridge' ? 'Резервных ключей «Москва Мост» по этому запросу нет.' : 'Попробуйте изменить запрос или переключить фильтр на «Все».'}</div>
+              <button class="btn btn-secondary" type="button" data-action="reset-filter">Сбросить фильтр</button>
+            </div>
+          `;
+          return;
+        }
+
+        els.clientsList.innerHTML = filtered.map((c, idx) => {
+          const online = isClientOnline(c);
+          const bridge = isBridgeClient(c);
+          const routeType = bridge ? 'bridge' : 'direct';
+          const hs = formatHandshake(c.last_handshake_sec);
+          const badgeText = online
+            ? `ОНЛАЙН • ${hs}`
+            : (hs === 'Не подключался' ? hs : `Был ${hs}`);
+          const safeName = escapeHtml(c.name);
+          const safeIp = escapeHtml(c.ip || '—');
+          const delay = Math.min(idx * 35, 220);
+
+          // Подбор иконки устройства
+          const lower = String(c.name || '').toLowerCase();
+          const isDesktop = lower.includes('pc') || lower.includes('mac') || lower.includes('lap') || lower.includes('win');
+          const deviceIcon = bridge
+            ? '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'
+            : isDesktop
+              ? '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/>'
+              : lower.includes('ipad') || lower.includes('tab')
+                ? '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M12 18h.01"/>'
+                : '<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 18h.01"/>';
+
+          return `
+            <article class="client-card glass ${online ? 'is-online' : ''} ${bridge ? 'is-bridge' : ''}" style="animation-delay:${delay}ms">
+              <div class="client-top">
+                <div class="client-identity">
+                  <div class="client-avatar">
+                    <svg class="icon" viewBox="0 0 24 24">${deviceIcon}</svg>
+                  </div>
+                  <div class="client-name-wrap">
+                    <div class="client-name">${safeName}</div>
+                    <div class="client-meta-line">
+                      <span class="client-ip">${safeIp}</span>
+                      ${renderRouteBadgeHtml(routeType)}
+                    </div>
+                  </div>
+                </div>
+                <div class="client-traffic">
+                  <div class="client-traffic-main">↓ ${formatMbAuto(c.rx_mb)}</div>
+                  <div class="client-traffic-sub">↑ ${formatMbAuto(c.tx_mb)}</div>
+                </div>
+              </div>
+
+              <div class="client-status-row">
+                <span class="badge ${online ? 'online' : 'offline'}">
+                  <span class="badge-dot"></span>
+                  <span>${escapeHtml(badgeText)}</span>
+                </span>
+              </div>
+
+              <div class="client-actions">
+                <button class="act-btn qr" type="button" data-action="qr" data-name="${safeName}">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                    <path d="M14 14h3v3h-3zM20 14v.01M14 20h3M20 17v4"/>
+                  </svg>
+                  <span>QR-код</span>
+                </button>
+                <button class="act-btn key" type="button" data-action="key" data-name="${safeName}">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24">
+                    <circle cx="8" cy="15" r="4"/>
+                    <path d="M11 12l9-9M16 7l3 3M19 4l2 2"/>
+                  </svg>
+                  <span>Ключ</span>
+                </button>
+                <button class="act-btn del" type="button" data-action="delete" data-name="${safeName}" aria-label="Удалить ${safeName}">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24">
+                    <path d="M3 6h18"/>
+                    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                    <path d="M10 11v6M14 11v6"/>
+                  </svg>
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      // Загрузка статуса сервера
+      async function refreshStatus({ showSpinner = true, showErrorToast = false } = {}) {
+        if (!state.demoMode && (!state.apiUrl || !state.token)) {
+          setServerOnline(false);
+          renderDashboard();
+          return false;
+        }
+        if (state.loading) return false;
+
+        state.loading = true;
+        if (showSpinner) els.refreshBtn.classList.add('spinning');
+        if (!state.data) renderSkeletons();
+
+        try {
+          const data = await apiGetStatus();
+          state.data = data;
+          setServerOnline(true);
+          els.errorBanner.classList.remove('visible');
+          const now = new Date();
+          const hh = String(now.getHours()).padStart(2, '0');
+          const mm = String(now.getMinutes()).padStart(2, '0');
+          const ss = String(now.getSeconds()).padStart(2, '0');
+          els.lastUpdated.textContent = `${state.demoMode ? 'Демо • ' : ''}Обновлено в ${hh}:${mm}:${ss}`;
+          renderDashboard();
+          return true;
+        } catch (err) {
+          setServerOnline(false);
+          const msg = err.status === 401 || err.status === 403
+            ? 'Неверный Bearer-токен (проверьте настройки)'
+            : `Ошибка связи: ${err.message || 'сервер недоступен'}`;
+          els.errorBannerText.textContent = msg;
+          els.errorBanner.classList.add('visible');
+          if (showErrorToast) showToast(msg, 'error');
+          renderDashboard();
+          return false;
+        } finally {
+          state.loading = false;
+          els.refreshBtn.classList.remove('spinning');
+        }
+      }
+
+      // Копирование текста с резервным методом для iOS / HTTP
+      async function copyToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (_) {}
+        }
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (_) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      // Скачивание .conf файла
+      function downloadConfigFile(name, config) {
+        const blob = new Blob([config], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${name}.conf`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      // Генерация и отображение QR-кода
+      function renderQr(name, config, routeType = 'direct') {
+        els.qrTitle.textContent = `QR-код • ${name}`;
+        els.qrSubtitle.innerHTML = `${renderRouteBadgeHtml(routeType)}<span>Отсканируйте в AmneziaWG</span>`;
+        els.qrCaption.textContent = routeType === 'bridge' ? `${name} • Москва Мост` : `${name} • Париж`;
+        els.qrRenderBox.innerHTML = '';
+
+        if (typeof window.QRCode !== 'function') {
+          els.qrRenderBox.innerHTML = '<div class="qr-fallback">Библиотека QRCode.js не загрузилась (проверьте интернет). Используйте кнопку «Копировать ключ».</div>';
+          els.saveQrBtn.disabled = true;
+          return;
+        }
+
+        try {
+          new window.QRCode(els.qrRenderBox, {
+            text: config,
+            width: 240,
+            height: 240,
+            colorDark: '#0B0D12',
+            colorLight: '#FFFFFF',
+            correctLevel: window.QRCode.CorrectLevel.L
+          });
+          els.saveQrBtn.disabled = false;
+        } catch (err) {
+          els.qrRenderBox.innerHTML = `<div class="qr-fallback">Не удалось построить QR-код (${escapeHtml(err.message)}). Используйте копирование текста.</div>`;
+          els.saveQrBtn.disabled = true;
+        }
+      }
+
+      // Экспорт QR в чёткий PNG с белой рамкой и подписью
+      function saveQrImage() {
+        const canvasSrc = els.qrRenderBox.querySelector('canvas');
+        const imgSrc = els.qrRenderBox.querySelector('img');
+        const source = canvasSrc && canvasSrc.width > 0 ? canvasSrc : imgSrc;
+
+        if (!source) {
+          showToast('QR-код ещё не готов', 'error');
+          return;
+        }
+
+        const size = 640;
+        const pad = 56;
+        const labelH = 68;
+        const out = document.createElement('canvas');
+        out.width = size + pad * 2;
+        out.height = size + pad * 2 + labelH;
+        const ctx = out.getContext('2d');
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, out.width, out.height);
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(source, pad, pad, size, size);
+
+        const routeLabel = state.activeClientType === 'bridge' ? 'Москва Мост' : 'Париж';
+        ctx.fillStyle = '#0B0D12';
+        ctx.font = '700 28px -apple-system, BlinkMacSystemFont, monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`${state.activeClientName} • ${routeLabel}`, out.width / 2, size + pad + labelH / 2);
+
+        const filename = `amneziawg-${state.activeClientName || 'client'}.png`;
+        if (out.toBlob) {
+          out.toBlob((blob) => {
+            if (!blob) return;
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1200);
+            showToast('QR-код сохранён!');
+          }, 'image/png');
+        } else {
+          const a = document.createElement('a');
+          a.href = out.toDataURL('image/png');
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast('QR-код сохранён!');
+        }
+      }
+
+      // Открытие QR по имени клиента
+      async function openClientQr(name, prefetchedConfig = null, prefetchedType = null) {
+        haptic(10);
+        try {
+          const config = prefetchedConfig || (await apiGetClientConfig(name)).config;
+          if (!config) throw new Error('Пустой ответ сервера');
+          const routeType = prefetchedType || getClientTypeByName(name);
+          state.activeClientName = name;
+          state.activeClientType = routeType;
+          state.activeConfig = config;
+          renderQr(name, config, routeType);
+          openModal(els.qrModal);
+        } catch (err) {
+          showToast(err.message || 'Не удалось получить конфиг', 'error');
+        }
+      }
+
+      // Открытие и мгновенное копирование ключа
+      async function openClientKey(name) {
+        haptic(10);
+        try {
+          const res = await apiGetClientConfig(name);
+          const config = res && res.config;
+          if (!config) throw new Error('Пустой конфиг клиента');
+          const routeType = getClientTypeByName(name);
+          state.activeClientName = name;
+          state.activeClientType = routeType;
+          state.activeConfig = config;
+          els.keyTitle.textContent = `Ключ • ${name}`;
+          els.configText.textContent = config;
+          const copied = await copyToClipboard(config);
+          const note = copied
+            ? 'Скопирован в буфер обмена'
+            : 'Выделите и скопируйте текст';
+          els.keySubtitle.innerHTML = `${renderRouteBadgeHtml(routeType)}<span>${note}</span>`;
+          showToast(copied ? 'Ключ скопирован!' : 'Не удалось скопировать автоматически', copied ? 'success' : 'error');
+          openModal(els.keyModal);
+        } catch (err) {
+          showToast(err.message || 'Не удалось загрузить ключ', 'error');
+        }
+      }
+
+      // Открытие модалки настроек
+      function openSettingsModal() {
+        els.apiUrlInput.value = state.apiUrl;
+        els.apiTokenInput.value = state.token;
+        els.settingsError.textContent = '';
+        els.settingsError.classList.remove('visible');
+        const hasSaved = Boolean(state.apiUrl || state.token || state.demoMode);
+        els.resetSettingsBtn.style.display = hasSaved ? 'inline-flex' : 'none';
+        els.closeSettingsBtn.style.visibility = hasSaved ? 'visible' : 'hidden';
+        openModal(els.settingsModal);
+      }
+
+      // Подтверждение удаления
+      function askDeleteClient(name) {
+        haptic(15);
+        state.pendingDeleteName = name;
+        els.deleteMessage.textContent = `Точно удалить клиента ${name}? Доступ по этому ключу будет прекращён.`;
+        openModal(els.confirmDeleteModal);
+      }
+
+      // Автообновление каждые 15 секунд при активной вкладке
+      function startAutoRefresh() {
+        stopAutoRefresh();
+        state.refreshTimer = setInterval(() => {
+          if (document.visibilityState === 'visible' && !document.querySelector('.overlay.open')) {
+            refreshStatus({ showSpinner: false, showErrorToast: false });
+          }
+        }, AUTO_REFRESH_MS);
+      }
+
+      function stopAutoRefresh() {
+        if (state.refreshTimer) {
+          clearInterval(state.refreshTimer);
+          state.refreshTimer = null;
+        }
+      }
+
+      // Привязка обработчиков событий
+      function bindEvents() {
+        els.refreshBtn.addEventListener('click', () => {
+          haptic(10);
+          refreshStatus({ showSpinner: true, showErrorToast: true });
+        });
+
+        els.settingsBtn.addEventListener('click', () => {
+          haptic(10);
+          openSettingsModal();
+        });
+
+        els.exitDemoBtn.addEventListener('click', () => {
+          haptic(10);
+          openSettingsModal();
+        });
+
+        els.retryBannerBtn.addEventListener('click', () => {
+          haptic(10);
+          refreshStatus({ showSpinner: true, showErrorToast: true });
+        });
+
+        // Настройки
+        els.closeSettingsBtn.addEventListener('click', () => closeModal(els.settingsModal));
+
+        els.toggleTokenBtn.addEventListener('click', () => {
+          const isPwd = els.apiTokenInput.type === 'password';
+          els.apiTokenInput.type = isPwd ? 'text' : 'password';
+          els.eyeIcon.innerHTML = isPwd
+            ? '<path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a18.5 18.5 0 0 1 5.06-5.94"/><path d="M9.9 4.24A10.94 10.94 0 0 1 12 4c6.5 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19"/><path d="M1 1l22 22"/>'
+            : '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>';
+        });
+
+        els.settingsForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const url = normalizeUrl(els.apiUrlInput.value);
+          const token = els.apiTokenInput.value.trim();
+
+          if (!url || !/^https?:\/\/.+/i.test(url)) {
+            els.settingsError.textContent = 'Введите корректный URL, начинающийся с https:// или http://';
+            els.settingsError.classList.add('visible');
+            return;
+          }
+          if (!token) {
+            els.settingsError.textContent = 'Введите Bearer-токен доступа';
+            els.settingsError.classList.add('visible');
+            return;
+          }
+
+          els.settingsError.classList.remove('visible');
+          els.saveSettingsBtn.disabled = true;
+          els.saveSettingsBtn.textContent = 'Проверка...';
+
+          saveConnection(url, token);
+          state.data = null;
+          const ok = await refreshStatus({ showSpinner: true, showErrorToast: false });
+
+          els.saveSettingsBtn.disabled = false;
+          els.saveSettingsBtn.textContent = 'Сохранить и подключиться';
+
+          if (ok) {
+            closeModal(els.settingsModal);
+            showToast('Сервер подключён!');
+            startAutoRefresh();
+          } else {
+            els.settingsError.textContent = els.errorBannerText.textContent;
+            els.settingsError.classList.add('visible');
+          }
+        });
+
+        els.demoModeBtn.addEventListener('click', async () => {
+          haptic(12);
+          enableDemoMode();
+          state.data = null;
+          els.errorBanner.classList.remove('visible');
+          closeModal(els.settingsModal);
+          await refreshStatus({ showSpinner: true, showErrorToast: false });
+          showToast('Включён демо-режим');
+          startAutoRefresh();
+        });
+
+        els.resetSettingsBtn.addEventListener('click', () => {
+          haptic(12);
+          stopAutoRefresh();
+          clearSavedSettings();
+          els.errorBanner.classList.remove('visible');
+          renderDashboard();
+          els.apiUrlInput.value = '';
+          els.apiTokenInput.value = '';
+          els.resetSettingsBtn.style.display = 'none';
+          els.closeSettingsBtn.style.visibility = 'hidden';
+          showToast('Настройки очищены');
+        });
+
+        // Создание клиента и выбор маршрута
+        els.openCreateBtn.addEventListener('click', () => {
+          haptic(12);
+          if (!state.demoMode && (!state.apiUrl || !state.token)) {
+            openSettingsModal();
+            return;
+          }
+          els.newClientName.value = '';
+          state.autoAddedMsk = false;
+          els.createError.textContent = '';
+          els.createError.classList.remove('visible');
+          setCreateRouteUI('direct');
+          openModal(els.createModal);
+          setTimeout(() => els.newClientName.focus(), 220);
+        });
+
+        els.closeCreateBtn.addEventListener('click', () => closeModal(els.createModal));
+
+        els.routeDirectBtn.addEventListener('click', () => {
+          haptic(8);
+          setCreateRouteUI('direct');
+        });
+
+        els.routeBridgeBtn.addEventListener('click', () => {
+          haptic(8);
+          setCreateRouteUI('bridge');
+        });
+
+        els.addMskSuffixBtn.addEventListener('click', () => {
+          haptic(8);
+          const raw = els.newClientName.value.trim();
+          if (!raw) {
+            els.newClientName.value = 'client_msk';
+          } else if (!raw.toLowerCase().endsWith('_msk') && raw.length + 4 <= 32) {
+            els.newClientName.value = `${raw}_msk`;
+          }
+          state.autoAddedMsk = false;
+          updateNameFieldFeedback();
+          els.newClientName.focus();
+        });
+
+        els.newClientName.addEventListener('input', () => {
+          state.autoAddedMsk = false;
+          els.createError.classList.remove('visible');
+          updateNameFieldFeedback();
+        });
+
+        els.createForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const name = els.newClientName.value.trim();
+          const routeType = state.createType;
+
+          if (!NAME_REGEX.test(name)) {
+            els.createError.textContent = 'От 2 до 32 символов: латинские буквы, цифры, _ или -';
+            els.createError.classList.add('visible');
+            return;
+          }
+
+          const exists = state.data && Array.isArray(state.data.clients) &&
+            state.data.clients.some((c) => String(c.name).toLowerCase() === name.toLowerCase());
+          if (exists) {
+            els.createError.textContent = `Клиент «${name}» уже существует`;
+            els.createError.classList.add('visible');
+            return;
+          }
+
+          els.generateClientBtn.disabled = true;
+          els.generateClientBtn.textContent = 'Генерация...';
+
+          try {
+            const res = await apiCreateClient(name, routeType);
+            const finalType = res && (res.type === 'bridge' || res.type === 'direct')
+              ? res.type
+              : routeType;
+            closeModal(els.createModal);
+            showToast(finalType === 'bridge' ? `Ключ Москва Мост ${name} создан!` : `Ключ ${name} создан!`);
+            await refreshStatus({ showSpinner: false, showErrorToast: false });
+            if (res && res.config) {
+              await openClientQr(res.name || name, res.config, finalType);
+            }
+          } catch (err) {
+            els.createError.textContent = err.message || 'Ошибка при создании ключа';
+            els.createError.classList.add('visible');
+          } finally {
+            els.generateClientBtn.disabled = false;
+            els.generateClientBtn.textContent = 'Сгенерировать';
+          }
+        });
+
+        // Поиск и фильтры
+        els.searchInput.addEventListener('input', () => {
+          state.search = els.searchInput.value;
+          els.searchClearBtn.classList.toggle('visible', state.search.length > 0);
+          renderClients();
+        });
+
+        els.searchClearBtn.addEventListener('click', () => {
+          els.searchInput.value = '';
+          state.search = '';
+          els.searchClearBtn.classList.remove('visible');
+          renderClients();
+        });
+
+        els.filterAllBtn.addEventListener('click', () => {
+          haptic(8);
+          setFilterUI('all');
+          renderClients();
+        });
+
+        els.filterOnlineBtn.addEventListener('click', () => {
+          haptic(8);
+          setFilterUI('online');
+          renderClients();
+        });
+
+        els.filterBridgeBtn.addEventListener('click', () => {
+          haptic(8);
+          setFilterUI('bridge');
+          renderClients();
+        });
+
+        // Делегирование кликов по карточкам клиентов и пустым состояниям
+        els.clientsList.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-action]');
+          if (!btn) return;
+          const action = btn.dataset.action;
+          const name = btn.dataset.name;
+
+          if (action === 'qr' && name) openClientQr(name);
+          else if (action === 'key' && name) openClientKey(name);
+          else if (action === 'delete' && name) askDeleteClient(name);
+          else if (action === 'open-settings') openSettingsModal();
+          else if (action === 'open-create') els.openCreateBtn.click();
+          else if (action === 'reset-filter') {
+            state.search = '';
+            els.searchInput.value = '';
+            els.searchClearBtn.classList.remove('visible');
+            setFilterUI('all');
+            renderClients();
+          }
+        });
+
+        // QR модалка
+        els.closeQrBtn.addEventListener('click', () => closeModal(els.qrModal));
+        els.saveQrBtn.addEventListener('click', () => {
+          haptic(10);
+          saveQrImage();
+        });
+        els.qrCopyKeyBtn.addEventListener('click', async () => {
+          const ok = await copyToClipboard(state.activeConfig);
+          showToast(ok ? 'Ключ скопирован!' : 'Ошибка копирования', ok ? 'success' : 'error');
+        });
+        els.qrViewKeyBtn.addEventListener('click', () => {
+          closeModal(els.qrModal);
+          els.keyTitle.textContent = `Ключ • ${state.activeClientName}`;
+          els.keySubtitle.innerHTML = `${renderRouteBadgeHtml(state.activeClientType)}<span>Конфигурация AmneziaWG</span>`;
+          els.configText.textContent = state.activeConfig;
+          openModal(els.keyModal);
+        });
+
+        // Ключ модалка
+        els.closeKeyBtn.addEventListener('click', () => closeModal(els.keyModal));
+        els.copyConfigAgainBtn.addEventListener('click', async () => {
+          haptic(10);
+          const ok = await copyToClipboard(state.activeConfig);
+          showToast(ok ? 'Ключ скопирован!' : 'Ошибка копирования', ok ? 'success' : 'error');
+        });
+        els.downloadConfBtn.addEventListener('click', () => {
+          haptic(10);
+          downloadConfigFile(state.activeClientName || 'client', state.activeConfig);
+          showToast('Файл .conf скачан!');
+        });
+        els.keyOpenQrBtn.addEventListener('click', () => {
+          closeModal(els.keyModal);
+          renderQr(state.activeClientName, state.activeConfig, state.activeClientType);
+          openModal(els.qrModal);
+        });
+
+        // Подтверждение удаления
+        els.cancelDeleteBtn.addEventListener('click', () => {
+          state.pendingDeleteName = '';
+          closeModal(els.confirmDeleteModal);
+        });
+
+        els.confirmDeleteBtn.addEventListener('click', async () => {
+          const name = state.pendingDeleteName;
+          if (!name) return;
+
+          els.confirmDeleteBtn.disabled = true;
+          els.confirmDeleteBtn.textContent = 'Удаление...';
+
+          try {
+            await apiDeleteClient(name);
+            closeModal(els.confirmDeleteModal);
+            showToast(`Клиент ${name} удалён`);
+            await refreshStatus({ showSpinner: false, showErrorToast: false });
+          } catch (err) {
+            showToast(err.message || 'Ошибка удаления', 'error');
+          } finally {
+            state.pendingDeleteName = '';
+            els.confirmDeleteBtn.disabled = false;
+            els.confirmDeleteBtn.textContent = 'Удалить';
+          }
+        });
+
+        // Закрытие модалок по клику на фон (кроме обязательной первичной настройки)
+        document.querySelectorAll('.overlay').forEach((overlay) => {
+          overlay.addEventListener('click', (e) => {
+            if (e.target !== overlay) return;
+            if (overlay === els.settingsModal && !state.apiUrl && !state.token && !state.demoMode) {
+              return;
+            }
+            closeModal(overlay);
+          });
+        });
+
+        // Закрытие по Escape
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            if (!state.apiUrl && !state.token && !state.demoMode) return;
+            closeAllModals();
+          }
+        });
+
+        // Обновление при возврате на вкладку / PWA
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible' && (state.demoMode || (state.apiUrl && state.token))) {
+            refreshStatus({ showSpinner: false, showErrorToast: false });
+          }
+        });
+      }
+
+      // Инициализация приложения
+      function init() {
+        loadSettings();
+        bindEvents();
+
+        if (state.demoMode) {
+          initDemoData();
+          refreshStatus({ showSpinner: true, showErrorToast: false });
+          startAutoRefresh();
+        } else if (state.apiUrl && state.token) {
+          refreshStatus({ showSpinner: true, showErrorToast: true });
+          startAutoRefresh();
+        } else {
+          renderDashboard();
+          openSettingsModal();
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
