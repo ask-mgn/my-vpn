@@ -1,4 +1,3 @@
-html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -26,7 +25,7 @@ html
       --bg: #0B0D12;
       --glass: rgba(255, 255, 255, 0.05);
       --glass-strong: rgba(255, 255, 255, 0.08);
-      --glass-modal: rgba(18, 22, 31, 0.88);
+      --glass-modal: rgba(18, 22, 31, 0.9);
       --border: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.14);
       --text: #F8FAFC;
@@ -36,7 +35,6 @@ html
       --emerald-soft: rgba(16, 185, 129, 0.14);
       --emerald-border: rgba(16, 185, 129, 0.28);
       --indigo: #6366F1;
-      --indigo-hover: #7376F8;
       --indigo-soft: rgba(99, 102, 241, 0.16);
       --indigo-border: rgba(99, 102, 241, 0.34);
       --blue: #60A5FA;
@@ -49,6 +47,10 @@ html
       --amber-light: #FCD34D;
       --amber-soft: rgba(245, 158, 11, 0.14);
       --amber-border: rgba(245, 158, 11, 0.34);
+      --gold: #EAB308;
+      --gold-light: #FDE047;
+      --gold-soft: rgba(234, 179, 8, 0.14);
+      --gold-border: rgba(250, 204, 21, 0.36);
       --radius-lg: 20px;
       --radius-md: 16px;
       --radius-sm: 12px;
@@ -142,7 +144,6 @@ html
       padding: 12px 16px 24px;
     }
 
-    /* Общий стеклянный стиль */
     .glass {
       background: var(--glass);
       border: 1px solid var(--border);
@@ -151,7 +152,6 @@ html
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 30px rgba(0, 0, 0, 0.28);
     }
 
-    /* Иконки */
     .icon {
       width: 18px;
       height: 18px;
@@ -186,7 +186,7 @@ html
       padding: 10px 12px;
       margin: 0 -4px 16px;
       border-radius: var(--radius-lg);
-      background: rgba(11, 13, 18, 0.68);
+      background: rgba(11, 13, 18, 0.72);
       border: 1px solid var(--border);
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
@@ -224,7 +224,6 @@ html
       border-radius: 999px;
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.01em;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--border);
       color: var(--text-secondary);
@@ -297,7 +296,7 @@ html
       animation: spin 0.75s linear infinite;
     }
 
-    /* Баннер демо-режима или ошибки */
+    /* Баннеры */
     .banner {
       display: none;
       align-items: center;
@@ -467,6 +466,7 @@ html
     .btn {
       width: 100%;
       min-height: 48px;
+      padding: 0 14px;
       border: none;
       border-radius: var(--radius-md);
       font-family: var(--font-sans);
@@ -478,7 +478,7 @@ html
       justify-content: center;
       gap: 8px;
       cursor: pointer;
-      transition: transform 0.14s ease, opacity 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.14s ease, opacity 0.18s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .btn:active {
@@ -497,20 +497,27 @@ html
       box-shadow: 0 8px 24px rgba(99, 102, 241, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
 
+    .btn-primary.is-copied {
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    }
+
     .btn-primary.bridge-cta {
       background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
       color: #0B0D12;
       box-shadow: 0 8px 24px rgba(245, 158, 11, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
 
-    .btn-primary:active {
-      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.28);
-    }
-
     .btn-secondary {
       background: rgba(255, 255, 255, 0.07);
       border: 1px solid var(--border-strong);
       color: var(--text);
+    }
+
+    .btn-share {
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(96, 165, 250, 0.34);
+      color: #DBEAFE;
     }
 
     .btn-danger {
@@ -525,10 +532,49 @@ html
       color: var(--text-secondary);
     }
 
+    .btn-ping {
+      min-height: 44px;
+      font-size: 14px;
+      background: rgba(16, 185, 129, 0.11);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      color: #6EE7B7;
+    }
+
     .create-btn {
       min-height: 52px;
       margin-bottom: 18px;
       font-size: 15.5px;
+    }
+
+    /* Результат теста пинга */
+    .ping-result {
+      display: none;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.35;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+    }
+
+    .ping-result.visible {
+      display: flex;
+    }
+
+    .ping-result.ok {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: #6EE7B7;
+    }
+
+    .ping-result.error {
+      background: var(--coral-soft);
+      border-color: var(--coral-border);
+      color: #FCA5A5;
     }
 
     /* Заголовок секции клиентов и фильтры */
@@ -581,7 +627,7 @@ html
       background: rgba(255, 255, 255, 0.05);
       color: var(--text);
       font-family: var(--font-sans);
-      font-size: 16px; /* 16px исключает авто-зум Safari */
+      font-size: 16px;
       outline: none;
       transition: border-color 0.2s ease, background 0.2s ease;
     }
@@ -614,64 +660,78 @@ html
       display: inline-flex;
     }
 
-    /* Segmented control iOS (3 фильтра под 375px) */
-    .segmented {
-      display: grid;
-      grid-template-columns: 0.72fr 1.12fr 1.24fr;
-      padding: 4px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      gap: 4px;
+    /* Чип-фильтры (4 кнопки, удобно на iPhone 12 mini) */
+    .chip-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
     }
 
-    .seg-btn {
-      min-height: 44px;
-      padding: 5px 6px;
-      border: 1px solid transparent;
-      border-radius: 10px;
-      background: transparent;
+    .chip-btn {
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
       color: var(--text-secondary);
       font-family: var(--font-sans);
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
-      line-height: 1.15;
-      display: flex;
-      flex-direction: column;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 2px;
+      gap: 6px;
       white-space: nowrap;
       cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.14s ease;
+      transition: transform 0.14s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
 
-    .seg-btn:active {
-      transform: scale(0.96);
+    .chip-btn:active {
+      transform: scale(0.95);
     }
 
-    .seg-btn .seg-count {
+    .chip-count {
       font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 600;
-      opacity: 0.65;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-secondary);
     }
 
-    .seg-btn.active {
-      background: rgba(255, 255, 255, 0.12);
+    .chip-btn.active {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.24);
       color: var(--text);
-      border-color: rgba(255, 255, 255, 0.08);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
     }
 
-    .seg-btn.seg-bridge.active {
+    .chip-btn.active .chip-count {
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--text);
+    }
+
+    .chip-btn.chip-online.active {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: #6EE7B7;
+    }
+
+    .chip-btn.chip-bridge.active {
       background: var(--amber-soft);
       border-color: var(--amber-border);
       color: var(--amber-light);
     }
 
-    /* Segmented control выбора маршрута в модалке создания */
-    .route-segmented {
+    .chip-btn.chip-vip.active {
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+      color: var(--gold-light);
+    }
+
+    /* Переключатели тарифа и маршрута в модалке создания */
+    .seg-2col {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
@@ -681,9 +741,9 @@ html
       border: 1px solid var(--border);
     }
 
-    .route-opt {
+    .seg-opt {
       min-height: 54px;
-      padding: 8px 10px;
+      padding: 8px 8px;
       border-radius: 12px;
       border: 1px solid transparent;
       background: transparent;
@@ -698,32 +758,45 @@ html
       transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.14s ease, box-shadow 0.2s ease;
     }
 
-    .route-opt:active {
+    .seg-opt:active {
       transform: scale(0.97);
     }
 
-    .route-opt-title {
-      font-size: 13.5px;
+    .seg-opt-title {
+      font-size: 13px;
       font-weight: 700;
       letter-spacing: -0.015em;
       white-space: nowrap;
     }
 
-    .route-opt-sub {
+    .seg-opt-sub {
       font-size: 11px;
       font-weight: 500;
       opacity: 0.72;
       white-space: nowrap;
     }
 
-    .route-opt.active[data-route="direct"] {
+    .seg-opt.active[data-tier="bum"] {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: var(--text);
+    }
+
+    .seg-opt.active[data-tier="vip"] {
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+      color: var(--gold-light);
+      box-shadow: 0 4px 16px rgba(234, 179, 8, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .seg-opt.active[data-route="direct"] {
       background: var(--blue-soft);
       border-color: var(--blue-border);
       color: #DBEAFE;
       box-shadow: 0 4px 16px rgba(59, 130, 246, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
-    .route-opt.active[data-route="bridge"] {
+    .seg-opt.active[data-route="bridge"] {
       background: var(--amber-soft);
       border-color: var(--amber-border);
       color: var(--amber-light);
@@ -732,7 +805,7 @@ html
 
     .route-desc {
       margin-top: 8px;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-radius: 12px;
       font-size: 12px;
       line-height: 1.4;
@@ -772,11 +845,11 @@ html
     }
 
     .client-card.is-bridge {
-      border-color: rgba(245, 158, 11, 0.24);
+      border-color: rgba(245, 158, 11, 0.26);
     }
 
     .client-card.is-bridge.is-online {
-      border-color: rgba(245, 158, 11, 0.34);
+      border-color: rgba(245, 158, 11, 0.36);
     }
 
     .client-top {
@@ -833,45 +906,12 @@ html
       text-overflow: ellipsis;
     }
 
-    .client-meta-line {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 4px;
-      flex-wrap: wrap;
-    }
-
     .client-ip {
       font-family: var(--font-mono);
       font-size: 12px;
       color: var(--text-muted);
+      margin-top: 2px;
       white-space: nowrap;
-    }
-
-    /* Бейдж маршрута */
-    .route-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-size: 10.5px;
-      font-weight: 650;
-      letter-spacing: 0.01em;
-      white-space: nowrap;
-      line-height: 1.3;
-    }
-
-    .route-badge.direct {
-      color: #93C5FD;
-      background: var(--blue-soft);
-      border: 1px solid var(--blue-border);
-    }
-
-    .route-badge.bridge {
-      color: var(--amber-light);
-      background: var(--amber-soft);
-      border: 1px solid var(--amber-border);
     }
 
     .client-traffic {
@@ -895,8 +935,55 @@ html
       white-space: nowrap;
     }
 
+    /* Бейджи маршрута, скорости и статуса */
+    .client-badges-row {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .route-badge,
+    .speed-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 650;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      line-height: 1.25;
+    }
+
+    .route-badge.direct {
+      color: #93C5FD;
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+    }
+
+    .route-badge.bridge {
+      color: var(--amber-light);
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+    }
+
+    .speed-badge.vip {
+      color: var(--gold-light);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+    }
+
+    .speed-badge.bum {
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+    }
+
     .client-status-row {
-      margin-top: 11px;
+      margin-top: 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -912,7 +999,6 @@ html
       border-radius: 999px;
       font-size: 11.5px;
       font-weight: 650;
-      letter-spacing: 0.01em;
       max-width: 100%;
     }
 
@@ -1021,7 +1107,7 @@ html
     }
 
     .skeleton {
-      height: 146px;
+      height: 162px;
       border-radius: var(--radius-lg);
       background: linear-gradient(90deg, rgba(255, 255, 255, 0.04) 25%, rgba(255, 255, 255, 0.09) 50%, rgba(255, 255, 255, 0.04) 75%);
       background-size: 200% 100%;
@@ -1029,7 +1115,6 @@ html
       border: 1px solid var(--border);
     }
 
-    /* Подвал */
     .footer-note {
       margin-top: 20px;
       text-align: center;
@@ -1047,7 +1132,7 @@ html
       align-items: flex-end;
       justify-content: center;
       padding: 16px 12px calc(12px + var(--safe-bottom));
-      background: rgba(4, 6, 10, 0.68);
+      background: rgba(4, 6, 10, 0.72);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       opacity: 0;
@@ -1067,7 +1152,7 @@ html
     .sheet {
       width: 100%;
       max-width: 420px;
-      max-height: calc(100dvh - 40px - var(--safe-top));
+      max-height: calc(100dvh - 34px - var(--safe-top));
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       border-radius: 26px;
@@ -1102,23 +1187,23 @@ html
       align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .sheet-title {
-      font-size: 19px;
+      font-size: 18.5px;
       font-weight: 700;
       letter-spacing: -0.02em;
     }
 
     .sheet-subtitle {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--text-secondary);
-      margin-top: 4px;
+      margin-top: 5px;
       line-height: 1.4;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
     }
 
@@ -1141,7 +1226,7 @@ html
     }
 
     .field {
-      margin-bottom: 14px;
+      margin-bottom: 13px;
     }
 
     .field-label-row {
@@ -1191,7 +1276,7 @@ html
       background: rgba(255, 255, 255, 0.06);
       color: var(--text);
       font-family: var(--font-mono);
-      font-size: 16px; /* Защита от зума Safari */
+      font-size: 16px;
       outline: none;
       transition: border-color 0.2s ease, background 0.2s ease;
     }
@@ -1263,7 +1348,6 @@ html
       font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.14s ease, background 0.18s ease;
     }
 
     .suffix-chip.visible {
@@ -1301,24 +1385,36 @@ html
       display: block;
     }
 
+    .effective-tier-note {
+      margin-top: 7px;
+      font-size: 11.5px;
+      color: var(--gold-light);
+      display: none;
+      line-height: 1.35;
+    }
+
+    .effective-tier-note.visible {
+      display: block;
+    }
+
     .sheet-actions {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       margin-top: 6px;
     }
 
     .sheet-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 9px;
     }
 
     .divider {
       display: flex;
       align-items: center;
       gap: 10px;
-      margin: 4px 0;
+      margin: 2px 0;
       font-size: 11.5px;
       color: var(--text-muted);
       text-transform: uppercase;
@@ -1337,8 +1433,8 @@ html
     .qr-stage {
       background: #FFFFFF;
       border-radius: 22px;
-      padding: 18px;
-      margin: 6px auto 14px;
+      padding: 16px;
+      margin: 4px auto 14px;
       width: fit-content;
       max-width: 100%;
       display: flex;
@@ -1352,8 +1448,8 @@ html
       display: flex;
       align-items: center;
       justify-content: center;
-      min-width: 220px;
-      min-height: 220px;
+      min-width: 210px;
+      min-height: 210px;
     }
 
     .qr-render img,
@@ -1367,10 +1463,11 @@ html
     .qr-caption {
       margin-top: 10px;
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: #0B0D12;
       letter-spacing: -0.01em;
+      text-align: center;
     }
 
     .qr-fallback {
@@ -1382,10 +1479,30 @@ html
       padding: 16px 8px;
     }
 
+    .subtle-link-btn {
+      width: 100%;
+      min-height: 36px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .subtle-link-btn:active {
+      color: var(--text-secondary);
+    }
+
     /* Просмотр конфига */
     .config-box {
       width: 100%;
-      max-height: 280px;
+      max-height: 270px;
       overflow: auto;
       padding: 14px;
       border-radius: 16px;
@@ -1451,7 +1568,6 @@ html
       flex-shrink: 0;
     }
 
-    /* Анимации */
     @keyframes pulseRing {
       0% { transform: scale(0.9); opacity: 0.9; }
       75%, 100% { transform: scale(1.9); opacity: 0; }
@@ -1472,12 +1588,12 @@ html
     }
 
     @media (max-width: 360px) {
-      .seg-btn {
-        font-size: 11px;
-        padding: 5px 4px;
+      .seg-opt-title {
+        font-size: 12px;
       }
-      .route-opt-title {
-        font-size: 12.5px;
+      .chip-btn {
+        font-size: 12px;
+        padding: 0 10px;
       }
     }
 
@@ -1637,18 +1753,22 @@ html
           </button>
         </div>
 
-        <div class="segmented" role="tablist" aria-label="Фильтр устройств">
-          <button id="filterAllBtn" class="seg-btn active" type="button" role="tab" aria-selected="true">
+        <div class="chip-bar" role="tablist" aria-label="Фильтр устройств">
+          <button id="filterAllBtn" class="chip-btn active" type="button" role="tab" aria-selected="true">
             <span>Все</span>
-            <span id="countAll" class="seg-count">0</span>
+            <span id="countAll" class="chip-count">0</span>
           </button>
-          <button id="filterOnlineBtn" class="seg-btn" type="button" role="tab" aria-selected="false">
-            <span>Только онлайн</span>
-            <span id="countOnline" class="seg-count">0</span>
+          <button id="filterOnlineBtn" class="chip-btn chip-online" type="button" role="tab" aria-selected="false">
+            <span>🟢 Онлайн</span>
+            <span id="countOnline" class="chip-count">0</span>
           </button>
-          <button id="filterBridgeBtn" class="seg-btn seg-bridge" type="button" role="tab" aria-selected="false">
+          <button id="filterBridgeBtn" class="chip-btn chip-bridge" type="button" role="tab" aria-selected="false">
             <span>🛡️ От глушилок</span>
-            <span id="countBridge" class="seg-count">0</span>
+            <span id="countBridge" class="chip-count">0</span>
+          </button>
+          <button id="filterVipBtn" class="chip-btn chip-vip" type="button" role="tab" aria-selected="false">
+            <span>👑 VIP</span>
+            <span id="countVip" class="chip-count">0</span>
           </button>
         </div>
       </div>
@@ -1659,7 +1779,7 @@ html
     <div id="lastUpdated" class="footer-note">AmneziaWG Control Panel</div>
   </main>
 
-  <!-- Модальное окно настроек / авторизации -->
+  <!-- Модальное окно настроек / входа -->
   <div id="settingsModal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <div class="sheet">
       <div class="sheet-handle"></div>
@@ -1678,8 +1798,8 @@ html
       <form id="settingsForm" novalidate>
         <div class="field">
           <label class="field-label" for="apiUrlInput">API URL сервера</label>
-          <input id="apiUrlInput" class="text-input" type="url" inputmode="url" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="https://xxx.trycloudflare.com">
-          <p class="field-hint">Например: https://xxx.trycloudflare.com или http://IP:PORT</p>
+          <input id="apiUrlInput" class="text-input" type="url" inputmode="url" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="https://185-199-71-172.sslip.io">
+          <p class="field-hint">Например: https://185-199-71-172.sslip.io</p>
         </div>
 
         <div class="field">
@@ -1697,9 +1817,17 @@ html
         </div>
 
         <div class="sheet-actions">
+          <button id="pingTestBtn" class="btn btn-ping" type="button">
+            <svg class="icon icon-sm" viewBox="0 0 24 24">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+            </svg>
+            <span>Тест пинга API</span>
+          </button>
+          <div id="pingResult" class="ping-result" role="status" aria-live="polite"></div>
+
           <button id="saveSettingsBtn" class="btn btn-primary" type="submit">Сохранить и подключиться</button>
           <div class="divider">или</div>
-          <button id="demoModeBtn" class="btn btn-secondary" type="button">Демо-режим (без сервера)</button>
+          <button id="demoModeBtn" class="btn btn-secondary" type="button">Демо</button>
           <button id="resetSettingsBtn" class="btn btn-ghost" type="button" style="display:none;">Очистить сохранённые данные</button>
         </div>
       </form>
@@ -1713,7 +1841,7 @@ html
       <div class="sheet-head">
         <div>
           <h3 id="createTitle" class="sheet-title">Новый ключ AmneziaWG</h3>
-          <p class="sheet-subtitle">Выберите маршрут и укажите имя устройства латиницей.</p>
+          <p class="sheet-subtitle">Выберите тариф скорости, маршрут и имя устройства.</p>
         </div>
         <button id="closeCreateBtn" class="close-btn" type="button" aria-label="Закрыть">
           <svg class="icon icon-sm" viewBox="0 0 24 24">
@@ -1723,16 +1851,33 @@ html
       </div>
 
       <form id="createForm" novalidate>
+        <!-- Переключатель тарифа скорости -->
+        <div class="field">
+          <span class="field-label">Тариф скорости</span>
+          <div class="seg-2col" role="radiogroup" aria-label="Тариф скорости">
+            <button id="tierBumBtn" class="seg-opt active" type="button" role="radio" aria-checked="true" data-tier="bum">
+              <span class="seg-opt-title">🎒 Обычный</span>
+              <span class="seg-opt-sub">25 Мбит/с</span>
+            </button>
+            <button id="tierVipBtn" class="seg-opt" type="button" role="radio" aria-checked="false" data-tier="vip">
+              <span class="seg-opt-title">👑 VIP</span>
+              <span class="seg-opt-sub">40 Мбит/с</span>
+            </button>
+          </div>
+          <p id="effectiveTierNote" class="effective-tier-note"></p>
+        </div>
+
+        <!-- Переключатель маршрута -->
         <div class="field">
           <span class="field-label">Тип маршрута</span>
-          <div class="route-segmented" role="radiogroup" aria-label="Тип маршрута">
-            <button id="routeDirectBtn" class="route-opt active" type="button" role="radio" aria-checked="true" data-route="direct">
-              <span class="route-opt-title">🇫🇷 Париж</span>
-              <span class="route-opt-sub">Основной</span>
+          <div class="seg-2col" role="radiogroup" aria-label="Тип маршрута">
+            <button id="routeDirectBtn" class="seg-opt active" type="button" role="radio" aria-checked="true" data-route="direct">
+              <span class="seg-opt-title">🇫🇷 Париж</span>
+              <span class="seg-opt-sub">Основной</span>
             </button>
-            <button id="routeBridgeBtn" class="route-opt" type="button" role="radio" aria-checked="false" data-route="bridge">
-              <span class="route-opt-title">🛡️ Москва Мост</span>
-              <span class="route-opt-sub">От глушилок</span>
+            <button id="routeBridgeBtn" class="seg-opt" type="button" role="radio" aria-checked="false" data-route="bridge">
+              <span class="seg-opt-title">🛡️ Москва Мост</span>
+              <span class="seg-opt-sub">От глушилок</span>
             </button>
           </div>
           <div id="routeDesc" class="route-desc">
@@ -1740,6 +1885,7 @@ html
           </div>
         </div>
 
+        <!-- Поле ввода имени -->
         <div class="field">
           <div class="field-label-row">
             <label class="field-label" for="newClientName">Имя клиента</label>
@@ -1750,7 +1896,7 @@ html
             <p id="nameHint" class="field-hint">Символы: a–z, A–Z, 0–9, _ и -</p>
             <button id="addMskSuffixBtn" class="suffix-chip" type="button">+ _msk</button>
           </div>
-          <p id="nameLengthWarn" class="field-warn">Длиннее 15 символов: для Android перед импортом файла .conf нужно будет переименовать его в короткое имя</p>
+          <p id="nameLengthWarn" class="field-warn">Длиннее 15 символов: для Android перед импортом файла .conf нужно будет переименовать его в короткое имя.</p>
           <p id="createError" class="field-error"></p>
         </div>
 
@@ -1761,13 +1907,13 @@ html
     </div>
   </div>
 
-  <!-- Модальное окно QR-кода -->
+  <!-- Модальное окно QR-кода и быстрых действий -->
   <div id="qrModal" class="overlay centered" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
     <div class="sheet">
       <div class="sheet-head">
         <div>
           <h3 id="qrTitle" class="sheet-title">QR-код</h3>
-          <p id="qrSubtitle" class="sheet-subtitle">Отсканируйте в приложении AmneziaWG</p>
+          <p id="qrSubtitle" class="sheet-subtitle"></p>
         </div>
         <button id="closeQrBtn" class="close-btn" type="button" aria-label="Закрыть">
           <svg class="icon icon-sm" viewBox="0 0 24 24">
@@ -1782,17 +1928,32 @@ html
       </div>
 
       <div class="sheet-actions">
-        <button id="saveQrBtn" class="btn btn-primary" type="button">
+        <button id="qrCopyKeyBtn" class="btn btn-primary" type="button">
+          <svg class="icon" viewBox="0 0 24 24">
+            <rect x="9" y="9" width="13" height="13" rx="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span id="qrCopyKeyLabel">Скопировать ключ</span>
+        </button>
+        <button id="qrDownloadConfBtn" class="btn btn-secondary" type="button">
           <svg class="icon" viewBox="0 0 24 24">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
             <path d="M7 10l5 5 5-5"/>
             <path d="M12 15V3"/>
           </svg>
-          <span>Сохранить картинку</span>
+          <span>Скачать .conf</span>
+        </button>
+        <button id="qrShareBtn" class="btn btn-share" type="button">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+            <polyline points="16 6 12 2 8 6"/>
+            <line x1="12" y1="2" x2="12" y2="15"/>
+          </svg>
+          <span>Поделиться (AirDrop / Telegram)</span>
         </button>
         <div class="sheet-row">
-          <button id="qrCopyKeyBtn" class="btn btn-secondary" type="button">Копировать ключ</button>
-          <button id="qrViewKeyBtn" class="btn btn-secondary" type="button">Показать текст</button>
+          <button id="saveQrBtn" class="subtle-link-btn" type="button">Сохранить QR как PNG</button>
+          <button id="qrViewKeyBtn" class="subtle-link-btn" type="button">Текст конфига</button>
         </div>
       </div>
     </div>
@@ -1805,7 +1966,7 @@ html
       <div class="sheet-head">
         <div>
           <h3 id="keyTitle" class="sheet-title">Конфигурация</h3>
-          <p id="keySubtitle" class="sheet-subtitle">Ключ автоматически скопирован в буфер обмена</p>
+          <p id="keySubtitle" class="sheet-subtitle"></p>
         </div>
         <button id="closeKeyBtn" class="close-btn" type="button" aria-label="Закрыть">
           <svg class="icon icon-sm" viewBox="0 0 24 24">
@@ -1822,12 +1983,25 @@ html
             <rect x="9" y="9" width="13" height="13" rx="2"/>
             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
           </svg>
-          <span>Скопировать ключ</span>
+          <span id="copyConfigLabel">Скопировать ключ</span>
         </button>
-        <div class="sheet-row">
-          <button id="downloadConfBtn" class="btn btn-secondary" type="button">Скачать .conf</button>
-          <button id="keyOpenQrBtn" class="btn btn-secondary" type="button">Открыть QR</button>
-        </div>
+        <button id="downloadConfBtn" class="btn btn-secondary" type="button">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <path d="M7 10l5 5 5-5"/>
+            <path d="M12 15V3"/>
+          </svg>
+          <span>Скачать .conf</span>
+        </button>
+        <button id="keyShareBtn" class="btn btn-share" type="button">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+            <polyline points="16 6 12 2 8 6"/>
+            <line x1="12" y1="2" x2="12" y2="15"/>
+          </svg>
+          <span>Поделиться (AirDrop / Telegram)</span>
+        </button>
+        <button id="keyOpenQrBtn" class="subtle-link-btn" type="button">Открыть QR-код</button>
       </div>
     </div>
   </div>
@@ -1856,14 +2030,14 @@ html
 
       const STORAGE_KEYS = {
         url: 'awg_api_url',
-        token: 'awg_api_token',
-        demo: 'awg_demo_mode'
+        token: 'awg_api_token'
       };
 
       const ONLINE_THRESHOLD_SEC = 180;
-      const AUTO_REFRESH_MS = 15000;
+      const AUTO_REFRESH_MS = 45000;
       const ANDROID_NAME_WARN_LEN = 15;
       const NAME_REGEX = /^[a-zA-Z0-9_-]{2,32}$/;
+      const VIP_PREFIXES = ['vip_', 'ya_', 'ilnar_', 'ural_', 'zhena_', 'mama_', 'papa_'];
       const BRIDGE_ENDPOINT = '89.169.137.18:51820';
       const DIRECT_ENDPOINT = '185.199.71.172:51820';
 
@@ -1875,8 +2049,10 @@ html
         loading: false,
         data: null,
         search: '',
-        filter: 'all', // 'all' | 'online' | 'bridge'
+        filter: 'all', // 'all' | 'online' | 'bridge' | 'vip'
+        createTier: 'bum', // 'bum' | 'vip'
         createType: 'direct', // 'direct' | 'bridge'
+        autoAddedVip: false,
         autoAddedMsk: false,
         activeClientName: '',
         activeClientType: 'direct',
@@ -1884,11 +2060,11 @@ html
         pendingDeleteName: '',
         refreshTimer: null,
         toastTimer: null,
+        copyResetTimers: new WeakMap(),
         demoConfigs: new Map(),
         demoStatus: null
       };
 
-      // Утилита выборки DOM
       const $ = (id) => document.getElementById(id);
 
       const els = {
@@ -1917,9 +2093,11 @@ html
         filterAllBtn: $('filterAllBtn'),
         filterOnlineBtn: $('filterOnlineBtn'),
         filterBridgeBtn: $('filterBridgeBtn'),
+        filterVipBtn: $('filterVipBtn'),
         countAll: $('countAll'),
         countOnline: $('countOnline'),
         countBridge: $('countBridge'),
+        countVip: $('countVip'),
         clientsList: $('clientsList'),
         lastUpdated: $('lastUpdated'),
         toast: $('toast'),
@@ -1933,6 +2111,8 @@ html
         toggleTokenBtn: $('toggleTokenBtn'),
         eyeIcon: $('eyeIcon'),
         settingsError: $('settingsError'),
+        pingTestBtn: $('pingTestBtn'),
+        pingResult: $('pingResult'),
         saveSettingsBtn: $('saveSettingsBtn'),
         demoModeBtn: $('demoModeBtn'),
         resetSettingsBtn: $('resetSettingsBtn'),
@@ -1940,6 +2120,9 @@ html
         createModal: $('createModal'),
         closeCreateBtn: $('closeCreateBtn'),
         createForm: $('createForm'),
+        tierBumBtn: $('tierBumBtn'),
+        tierVipBtn: $('tierVipBtn'),
+        effectiveTierNote: $('effectiveTierNote'),
         routeDirectBtn: $('routeDirectBtn'),
         routeBridgeBtn: $('routeBridgeBtn'),
         routeDesc: $('routeDesc'),
@@ -1957,8 +2140,11 @@ html
         closeQrBtn: $('closeQrBtn'),
         qrRenderBox: $('qrRenderBox'),
         qrCaption: $('qrCaption'),
-        saveQrBtn: $('saveQrBtn'),
         qrCopyKeyBtn: $('qrCopyKeyBtn'),
+        qrCopyKeyLabel: $('qrCopyKeyLabel'),
+        qrDownloadConfBtn: $('qrDownloadConfBtn'),
+        qrShareBtn: $('qrShareBtn'),
+        saveQrBtn: $('saveQrBtn'),
         qrViewKeyBtn: $('qrViewKeyBtn'),
         // Ключ
         keyModal: $('keyModal'),
@@ -1967,7 +2153,9 @@ html
         closeKeyBtn: $('closeKeyBtn'),
         configText: $('configText'),
         copyConfigAgainBtn: $('copyConfigAgainBtn'),
+        copyConfigLabel: $('copyConfigLabel'),
         downloadConfBtn: $('downloadConfBtn'),
+        keyShareBtn: $('keyShareBtn'),
         keyOpenQrBtn: $('keyOpenQrBtn'),
         // Удаление
         confirmDeleteModal: $('confirmDeleteModal'),
@@ -1976,7 +2164,9 @@ html
         confirmDeleteBtn: $('confirmDeleteBtn')
       };
 
-      // Безопасное экранирование HTML
+      const PING_BTN_DEFAULT_HTML = els.pingTestBtn.innerHTML;
+
+      // Экранирование HTML
       function escapeHtml(value) {
         return String(value ?? '')
           .replace(/&/g, '&amp;')
@@ -1984,6 +2174,17 @@ html
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;')
           .replace(/'/g, '&#39;');
+      }
+
+      // Проверка тарифа скорости (VIP 40 Мбит/с vs BUM 25 Мбит/с)
+      function isVipName(name) {
+        const lower = String(name || '').toLowerCase();
+        return VIP_PREFIXES.some((prefix) => lower.startsWith(prefix));
+      }
+
+      function isVipClient(client) {
+        if (!client) return false;
+        return isVipName(client.name);
       }
 
       // Определение маршрута клиента
@@ -2004,30 +2205,47 @@ html
       }
 
       function renderRouteBadgeHtml(type) {
-        if (type === 'bridge') {
-          return '<span class="route-badge bridge">🛡️ Москва Мост</span>';
-        }
-        return '<span class="route-badge direct">🇫🇷 Париж</span>';
+        return type === 'bridge'
+          ? '<span class="route-badge bridge">🛡️ Москва Мост</span>'
+          : '<span class="route-badge direct">🇫🇷 Париж</span>';
       }
 
-      // Лёгкая вибрация (где поддерживается)
+      function renderSpeedBadgeHtml(name) {
+        return isVipName(name)
+          ? '<span class="speed-badge vip">👑 VIP • 40 Мбит/с</span>'
+          : '<span class="speed-badge bum">🎒 25 Мбит/с</span>';
+      }
+
       function haptic(ms = 10) {
         try {
           if (navigator.vibrate) navigator.vibrate(ms);
         } catch (_) {}
       }
 
-      // Всплывающее уведомление (Toast)
       function showToast(message, type = 'success') {
         clearTimeout(state.toastTimer);
         els.toastText.textContent = message;
         els.toast.className = `toast ${type} show`;
         state.toastTimer = setTimeout(() => {
           els.toast.classList.remove('show');
-        }, 2400);
+        }, 2500);
       }
 
-      // Управление модальными окнами
+      // Тактильная визуальная отметка «Скопировано ✓» на кнопке
+      function flashCopiedButton(btnEl, labelEl) {
+        const prev = state.copyResetTimers.get(btnEl);
+        if (prev) clearTimeout(prev);
+
+        btnEl.classList.add('is-copied');
+        labelEl.textContent = 'Скопировано ✓';
+        const timer = setTimeout(() => {
+          btnEl.classList.remove('is-copied');
+          labelEl.textContent = 'Скопировать ключ';
+        }, 2000);
+        state.copyResetTimers.set(btnEl, timer);
+      }
+
+      // Управление модалками
       function openModal(modalEl) {
         modalEl.classList.add('open');
         document.body.classList.add('modal-open');
@@ -2045,17 +2263,16 @@ html
         document.body.classList.remove('modal-open');
       }
 
-      // Нормализация URL API
       function normalizeUrl(raw) {
         return raw.trim().replace(/\/+$/, '');
       }
 
-      // Загрузка и сохранение настроек только в localStorage
+      // Загрузка настроек (только URL и токен, без автостарта демо-режима)
       function loadSettings() {
         try {
           state.apiUrl = normalizeUrl(localStorage.getItem(STORAGE_KEYS.url) || '');
           state.token = (localStorage.getItem(STORAGE_KEYS.token) || '').trim();
-          state.demoMode = localStorage.getItem(STORAGE_KEYS.demo) === 'true';
+          state.demoMode = false;
         } catch (_) {
           state.apiUrl = '';
           state.token = '';
@@ -2069,19 +2286,16 @@ html
         state.demoMode = false;
         localStorage.setItem(STORAGE_KEYS.url, state.apiUrl);
         localStorage.setItem(STORAGE_KEYS.token, state.token);
-        localStorage.removeItem(STORAGE_KEYS.demo);
       }
 
       function enableDemoMode() {
         state.demoMode = true;
-        localStorage.setItem(STORAGE_KEYS.demo, 'true');
         if (!state.demoStatus) initDemoData();
       }
 
       function clearSavedSettings() {
         localStorage.removeItem(STORAGE_KEYS.url);
         localStorage.removeItem(STORAGE_KEYS.token);
-        localStorage.removeItem(STORAGE_KEYS.demo);
         state.apiUrl = '';
         state.token = '';
         state.demoMode = false;
@@ -2089,7 +2303,7 @@ html
         state.connected = false;
       }
 
-      // Форматирование демо-конфига AmneziaWG (фиктивные плейсхолдер-ключи)
+      // Генерация реалистичных демо-данных (VIP + BUM, Париж + Москва Мост)
       function buildDemoConfig(ip, type = 'direct') {
         const randB64 = (seed) => {
           const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
@@ -2138,7 +2352,8 @@ html
             { name: 'ya_phone_msk', ip: '10.9.9.3', type: 'bridge', online: true, last_handshake_sec: 29, rx_mb: 94.6, tx_mb: 618.2 },
             { name: 'ilnar_phone', ip: '10.9.9.4', type: 'direct', online: true, last_handshake_sec: 68, rx_mb: 148.9, tx_mb: 1124.2 },
             { name: 'papa_phone_msk', ip: '10.9.9.5', type: 'bridge', online: false, last_handshake_sec: 7420, rx_mb: 221.5, tx_mb: 1840.0 },
-            { name: 'macbook_air', ip: '10.9.9.6', type: 'direct', online: false, last_handshake_sec: 43800, rx_mb: 1295.6, tx_mb: 14890.4 }
+            { name: 'drug_pc', ip: '10.9.9.6', type: 'direct', online: true, last_handshake_sec: 44, rx_mb: 482.3, tx_mb: 3290.5 },
+            { name: 'sosed_msk', ip: '10.9.9.7', type: 'bridge', online: false, last_handshake_sec: 43800, rx_mb: 64.2, tx_mb: 412.8 }
           ]
         };
         state.demoConfigs.clear();
@@ -2205,7 +2420,7 @@ html
 
       async function apiGetStatus() {
         if (state.demoMode) {
-          await sleep(220);
+          await sleep(180);
           const base = state.demoStatus;
           base.cpu_percent = Math.max(1.2, Math.min(28, Number((base.cpu_percent + (Math.random() - 0.5) * 1.4).toFixed(1))));
           base.ram_used_mb = Math.max(410, Math.min(920, Math.round(base.ram_used_mb + (Math.random() - 0.5) * 14)));
@@ -2223,7 +2438,7 @@ html
 
       async function apiGetClientConfig(name) {
         if (state.demoMode) {
-          await sleep(140);
+          await sleep(120);
           const cfg = state.demoConfigs.get(name);
           if (!cfg) throw new Error('Клиент не найден');
           return { name, config: cfg };
@@ -2233,7 +2448,7 @@ html
 
       async function apiCreateClient(name, type = 'direct') {
         if (state.demoMode) {
-          await sleep(320);
+          await sleep(280);
           if (state.demoStatus.clients.some((c) => c.name.toLowerCase() === name.toLowerCase())) {
             throw new Error('Клиент с таким именем уже существует');
           }
@@ -2260,7 +2475,7 @@ html
 
       async function apiDeleteClient(name) {
         if (state.demoMode) {
-          await sleep(220);
+          await sleep(200);
           state.demoStatus.clients = state.demoStatus.clients.filter((c) => c.name !== name);
           state.demoConfigs.delete(name);
           return { status: 'deleted' };
@@ -2268,6 +2483,73 @@ html
         return apiFetch(`/api/client/${encodeURIComponent(name)}`, {
           method: 'DELETE'
         });
+      }
+
+      // Тест пинга API из настроек
+      function setPingResult(kind, text) {
+        els.pingResult.className = 'ping-result';
+        if (!text) return;
+        els.pingResult.textContent = text;
+        els.pingResult.classList.add('visible');
+        if (kind) els.pingResult.classList.add(kind);
+      }
+
+      async function testApiPing() {
+        haptic(8);
+        const url = normalizeUrl(els.apiUrlInput.value);
+        const token = els.apiTokenInput.value.trim();
+
+        if (!url || !/^https?:\/\/.+/i.test(url)) {
+          setPingResult('error', '✕ Введите корректный URL (https://...)');
+          return;
+        }
+        if (!token) {
+          setPingResult('error', '✕ Введите Bearer-токен для проверки');
+          return;
+        }
+
+        els.pingTestBtn.disabled = true;
+        els.pingTestBtn.textContent = 'Проверка пинга...';
+        setPingResult('', 'Запрос к /api/status...');
+
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 8000);
+        const startedAt = performance.now();
+
+        try {
+          const res = await fetch(`${url}/api/status`, {
+            method: 'GET',
+            headers: { Authorization: `Bearer ${token}` },
+            signal: controller.signal
+          });
+          const ms = Math.round(performance.now() - startedAt);
+
+          if (!res.ok) {
+            const note = res.status === 401 || res.status === 403 ? ' (неверный токен)' : '';
+            setPingResult('error', `✕ HTTP ${res.status}${note} • ${ms} мс`);
+            return;
+          }
+
+          let extra = '';
+          try {
+            const data = await res.json();
+            if (data && Array.isArray(data.clients)) {
+              extra = ` • клиентов: ${data.clients.length}`;
+            }
+          } catch (_) {}
+
+          setPingResult('ok', `✓ API доступен • ${ms} мс${extra}`);
+          haptic(12);
+        } catch (err) {
+          const msg = err.name === 'AbortError'
+            ? 'Таймаут ожидания (> 8 сек)'
+            : 'Нет связи с сервером / CORS';
+          setPingResult('error', `✕ ${msg}`);
+        } finally {
+          clearTimeout(timer);
+          els.pingTestBtn.disabled = false;
+          els.pingTestBtn.innerHTML = PING_BTN_DEFAULT_HTML;
+        }
       }
 
       // Форматирование данных
@@ -2320,13 +2602,14 @@ html
         }
       }
 
-      // Обновление UI переключателя фильтра
+      // Чип-фильтры
       function setFilterUI(nextFilter) {
         state.filter = nextFilter;
         const map = {
           all: els.filterAllBtn,
           online: els.filterOnlineBtn,
-          bridge: els.filterBridgeBtn
+          bridge: els.filterBridgeBtn,
+          vip: els.filterVipBtn
         };
         Object.entries(map).forEach(([key, btn]) => {
           const active = key === nextFilter;
@@ -2335,7 +2618,7 @@ html
         });
       }
 
-      // Обновление UI выбора маршрута и счётчика имени в модалке создания
+      // Обратная связь по имени клиента, тарифу и счётчику
       function updateNameFieldFeedback() {
         const val = els.newClientName.value;
         const len = val.length;
@@ -2350,6 +2633,46 @@ html
         const trimmed = val.trim().toLowerCase();
         const showSuffixChip = isBridge && !trimmed.endsWith('_msk') && len <= 28;
         els.addMskSuffixBtn.classList.toggle('visible', showSuffixChip);
+
+        // Если выбран «Обычный», но имя уже имеет VIP-префикс (например, papa_phone)
+        if (state.createTier === 'bum' && trimmed && isVipName(trimmed)) {
+          els.effectiveTierNote.textContent = 'Сервер автоматически выдаст 👑 VIP (40 Мбит/с) по префиксу имени.';
+          els.effectiveTierNote.classList.add('visible');
+        } else if (state.createTier === 'vip' && trimmed && !isVipName(trimmed)) {
+          els.effectiveTierNote.textContent = 'Добавьте префикс vip_ (или ya_, mama_, papa_, ilnar_, ural_, zhena_) для 40 Мбит/с.';
+          els.effectiveTierNote.classList.add('visible');
+        } else {
+          els.effectiveTierNote.classList.remove('visible');
+        }
+      }
+
+      function setCreateTierUI(tier) {
+        const prev = state.createTier;
+        state.createTier = tier === 'vip' ? 'vip' : 'bum';
+        const isVip = state.createTier === 'vip';
+
+        els.tierBumBtn.classList.toggle('active', !isVip);
+        els.tierBumBtn.setAttribute('aria-checked', !isVip ? 'true' : 'false');
+        els.tierVipBtn.classList.toggle('active', isVip);
+        els.tierVipBtn.setAttribute('aria-checked', isVip ? 'true' : 'false');
+
+        const current = els.newClientName.value;
+        if (isVip && prev === 'bum') {
+          if (!isVipName(current)) {
+            if (current.length + 4 <= 32) {
+              els.newClientName.value = `vip_${current}`;
+              state.autoAddedVip = true;
+            }
+          }
+        } else if (!isVip && prev === 'vip') {
+          if (state.autoAddedVip && current.toLowerCase().startsWith('vip_')) {
+            els.newClientName.value = current.slice(4);
+            state.autoAddedVip = false;
+          }
+        }
+
+        els.createError.classList.remove('visible');
+        updateNameFieldFeedback();
       }
 
       function setCreateRouteUI(route) {
@@ -2365,23 +2688,22 @@ html
         els.routeDesc.classList.toggle('is-bridge', isBridge);
         if (isBridge) {
           els.routeDesc.innerHTML = 'Резервный маршрут Москва Мост → Париж (<span class="mono-ip">89.169.137.18 → 185.199.71.172</span>) для обхода «белых списков» операторов.';
-          els.newClientName.placeholder = 'Например: papa_phone_msk';
+          els.newClientName.placeholder = state.createTier === 'vip' ? 'vip_drug_msk' : 'papa_phone_msk';
           els.nameHint.textContent = 'Рекомендуется суффикс _msk для резервного ключа';
           els.generateClientBtn.classList.add('bridge-cta');
 
-          // Мягко добавляем _msk при переключении, если имя уже введено без него
           const raw = els.newClientName.value.trim();
-          if (prev === 'direct' && raw && !raw.toLowerCase().endsWith('_msk') && raw.length + 4 <= 32) {
+          const hasOnlyVipPrefix = raw.toLowerCase() === 'vip_';
+          if (prev === 'direct' && raw && !hasOnlyVipPrefix && !raw.toLowerCase().endsWith('_msk') && raw.length + 4 <= 32) {
             els.newClientName.value = `${raw}_msk`;
             state.autoAddedMsk = true;
           }
         } else {
           els.routeDesc.innerHTML = 'Прямой безлимитный канал на каждый день (<span class="mono-ip">185.199.71.172</span>).';
-          els.newClientName.placeholder = 'Например: drug_phone';
+          els.newClientName.placeholder = state.createTier === 'vip' ? 'vip_friend' : 'Например: drug_phone';
           els.nameHint.textContent = 'Символы: a–z, A–Z, 0–9, _ и -';
           els.generateClientBtn.classList.remove('bridge-cta');
 
-          // Убираем автоматически подставленный _msk при возврате на основной маршрут
           const raw = els.newClientName.value.trim();
           if (prev === 'bridge' && state.autoAddedMsk && raw.toLowerCase().endsWith('_msk')) {
             els.newClientName.value = raw.slice(0, -4);
@@ -2393,12 +2715,10 @@ html
         updateNameFieldFeedback();
       }
 
-      // Отрисовка скелетона
       function renderSkeletons() {
         els.clientsList.innerHTML = '<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>';
       }
 
-      // Обновление статуса сервера в шапке
       function setServerOnline(online) {
         state.connected = online;
         els.serverStatusPill.classList.toggle('online', online);
@@ -2406,7 +2726,6 @@ html
         els.serverStatusText.textContent = online ? 'Online' : 'Offline';
       }
 
-      // Отрисовка дашборда
       function renderDashboard() {
         els.demoBanner.classList.toggle('visible', state.demoMode);
 
@@ -2422,6 +2741,7 @@ html
           els.countAll.textContent = '0';
           els.countOnline.textContent = '0';
           els.countBridge.textContent = '0';
+          els.countVip.textContent = '0';
           renderClients();
           return;
         }
@@ -2435,9 +2755,7 @@ html
         const ramUsedMb = Math.max(0, Number(d.ram_used_mb) || 0);
         const ramTotalMb = Math.max(0, Number(d.ram_total_mb) || 0);
         const ramPct = ramTotalMb > 0 ? Math.min(100, (ramUsedMb / ramTotalMb) * 100) : 0;
-        const ramUsedGb = (ramUsedMb / 1024).toFixed(2);
-        const ramTotalGb = (ramTotalMb / 1024).toFixed(2);
-        els.ramValue.textContent = `${ramUsedGb} / ${ramTotalGb} ГБ`;
+        els.ramValue.textContent = `${(ramUsedMb / 1024).toFixed(2)} / ${(ramTotalMb / 1024).toFixed(2)} ГБ`;
         els.ramBar.style.width = `${ramPct}%`;
         setBarColor(els.ramBar, ramPct);
 
@@ -2448,6 +2766,7 @@ html
         const clients = Array.isArray(d.clients) ? d.clients : [];
         const onlineTotal = clients.filter(isClientOnline).length;
         const bridgeTotal = clients.filter(isBridgeClient).length;
+        const vipTotal = clients.filter(isVipClient).length;
 
         els.onlineCountValue.textContent = `${onlineTotal} / ${clients.length}`;
         els.onlineCountSub.textContent = onlineTotal === 1 ? 'активное устройство' : 'активных устройств';
@@ -2455,6 +2774,7 @@ html
         els.countAll.textContent = String(clients.length);
         els.countOnline.textContent = String(onlineTotal);
         els.countBridge.textContent = String(bridgeTotal);
+        els.countVip.textContent = String(vipTotal);
 
         renderClients();
       }
@@ -2472,8 +2792,8 @@ html
                 </svg>
               </div>
               <div class="empty-title">Подключите сервер</div>
-              <div class="empty-desc">Укажите API URL и Bearer-токен или включите демо-режим для проверки интерфейса.</div>
-              <button class="btn btn-primary" type="button" data-action="open-settings">Настроить подключение</button>
+              <div class="empty-desc">Укажите API URL и Bearer-токен для управления панелью AmneziaWG.</div>
+              <button class="btn btn-primary" type="button" data-action="open-settings">Войти / Настроить</button>
             </div>
           `;
           return;
@@ -2484,6 +2804,7 @@ html
           .filter((c) => {
             if (state.filter === 'online' && !isClientOnline(c)) return false;
             if (state.filter === 'bridge' && !isBridgeClient(c)) return false;
+            if (state.filter === 'vip' && !isVipClient(c)) return false;
             if (!q) return true;
             return (
               String(c.name || '').toLowerCase().includes(q) ||
@@ -2516,6 +2837,12 @@ html
         }
 
         if (filtered.length === 0) {
+          const descMap = {
+            bridge: 'Резервных ключей «Москва Мост» по этому запросу нет.',
+            vip: 'VIP-ключей (40 Мбит/с) по этому запросу нет.',
+            online: 'Сейчас нет подходящих устройств онлайн.',
+            all: 'Попробуйте изменить поисковый запрос.'
+          };
           els.clientsList.innerHTML = `
             <div class="empty-state glass">
               <div class="empty-icon">
@@ -2525,7 +2852,7 @@ html
                 </svg>
               </div>
               <div class="empty-title">Ничего не найдено</div>
-              <div class="empty-desc">${state.filter === 'bridge' ? 'Резервных ключей «Москва Мост» по этому запросу нет.' : 'Попробуйте изменить запрос или переключить фильтр на «Все».'}</div>
+              <div class="empty-desc">${escapeHtml(descMap[state.filter] || descMap.all)}</div>
               <button class="btn btn-secondary" type="button" data-action="reset-filter">Сбросить фильтр</button>
             </div>
           `;
@@ -2542,9 +2869,8 @@ html
             : (hs === 'Не подключался' ? hs : `Был ${hs}`);
           const safeName = escapeHtml(c.name);
           const safeIp = escapeHtml(c.ip || '—');
-          const delay = Math.min(idx * 35, 220);
+          const delay = Math.min(idx * 32, 200);
 
-          // Подбор иконки устройства
           const lower = String(c.name || '').toLowerCase();
           const isDesktop = lower.includes('pc') || lower.includes('mac') || lower.includes('lap') || lower.includes('win');
           const deviceIcon = bridge
@@ -2564,16 +2890,18 @@ html
                   </div>
                   <div class="client-name-wrap">
                     <div class="client-name">${safeName}</div>
-                    <div class="client-meta-line">
-                      <span class="client-ip">${safeIp}</span>
-                      ${renderRouteBadgeHtml(routeType)}
-                    </div>
+                    <div class="client-ip">${safeIp}</div>
                   </div>
                 </div>
                 <div class="client-traffic">
                   <div class="client-traffic-main">↓ ${formatMbAuto(c.rx_mb)}</div>
                   <div class="client-traffic-sub">↑ ${formatMbAuto(c.tx_mb)}</div>
                 </div>
+              </div>
+
+              <div class="client-badges-row">
+                ${renderRouteBadgeHtml(routeType)}
+                ${renderSpeedBadgeHtml(c.name)}
               </div>
 
               <div class="client-status-row">
@@ -2655,7 +2983,7 @@ html
         }
       }
 
-      // Копирование текста с резервным методом для iOS / HTTP
+      // Копирование текста с fallback для iOS
       async function copyToClipboard(text) {
         if (navigator.clipboard && window.isSecureContext) {
           try {
@@ -2696,15 +3024,58 @@ html
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       }
 
-      // Генерация и отображение QR-кода
+      // Отправка через стандартный navigator.share (AirDrop / Telegram / Файлы)
+      async function shareClientConfig(name, config) {
+        haptic(10);
+        if (!config) {
+          showToast('Конфиг пуст', 'error');
+          return;
+        }
+
+        const filename = `${name || 'amneziawg'}.conf`;
+        const routeText = state.activeClientType === 'bridge' ? 'Москва Мост' : 'Париж';
+        const speedText = isVipName(name) ? 'VIP 40 Мбит/с' : '25 Мбит/с';
+
+        if (navigator.share) {
+          try {
+            if (typeof File === 'function' && navigator.canShare) {
+              const file = new File([config], filename, { type: 'text/plain' });
+              if (navigator.canShare({ files: [file] })) {
+                await navigator.share({
+                  title: `AmneziaWG • ${name}`,
+                  text: `Конфиг VPN (${routeText}, ${speedText})`,
+                  files: [file]
+                });
+                return;
+              }
+            }
+            await navigator.share({
+              title: `AmneziaWG • ${name}`,
+              text: config
+            });
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+
+        // Резерв, если браузер не поддерживает navigator.share
+        const copied = await copyToClipboard(config);
+        showToast(
+          copied ? 'Share недоступен — ключ скопирован!' : 'Share не поддерживается браузером',
+          copied ? 'success' : 'error'
+        );
+      }
+
+      // Генерация QR-кода
       function renderQr(name, config, routeType = 'direct') {
         els.qrTitle.textContent = `QR-код • ${name}`;
-        els.qrSubtitle.innerHTML = `${renderRouteBadgeHtml(routeType)}<span>Отсканируйте в AmneziaWG</span>`;
+        els.qrSubtitle.innerHTML = `${renderRouteBadgeHtml(routeType)}${renderSpeedBadgeHtml(name)}`;
         els.qrCaption.textContent = routeType === 'bridge' ? `${name} • Москва Мост` : `${name} • Париж`;
         els.qrRenderBox.innerHTML = '';
 
         if (typeof window.QRCode !== 'function') {
-          els.qrRenderBox.innerHTML = '<div class="qr-fallback">Библиотека QRCode.js не загрузилась (проверьте интернет). Используйте кнопку «Копировать ключ».</div>';
+          els.qrRenderBox.innerHTML = '<div class="qr-fallback">Библиотека QRCode.js не загрузилась. Используйте кнопки ниже для копирования или отправки .conf.</div>';
           els.saveQrBtn.disabled = true;
           return;
         }
@@ -2712,20 +3083,20 @@ html
         try {
           new window.QRCode(els.qrRenderBox, {
             text: config,
-            width: 240,
-            height: 240,
+            width: 224,
+            height: 224,
             colorDark: '#0B0D12',
             colorLight: '#FFFFFF',
             correctLevel: window.QRCode.CorrectLevel.L
           });
           els.saveQrBtn.disabled = false;
         } catch (err) {
-          els.qrRenderBox.innerHTML = `<div class="qr-fallback">Не удалось построить QR-код (${escapeHtml(err.message)}). Используйте копирование текста.</div>`;
+          els.qrRenderBox.innerHTML = `<div class="qr-fallback">Не удалось построить QR-код (${escapeHtml(err.message)}). Используйте копирование или .conf.</div>`;
           els.saveQrBtn.disabled = true;
         }
       }
 
-      // Экспорт QR в чёткий PNG с белой рамкой и подписью
+      // Сохранение QR как PNG с белой рамкой
       function saveQrImage() {
         const canvasSrc = els.qrRenderBox.querySelector('canvas');
         const imgSrc = els.qrRenderBox.querySelector('img');
@@ -2781,7 +3152,6 @@ html
         }
       }
 
-      // Открытие QR по имени клиента
       async function openClientQr(name, prefetchedConfig = null, prefetchedType = null) {
         haptic(10);
         try {
@@ -2798,7 +3168,6 @@ html
         }
       }
 
-      // Открытие и мгновенное копирование ключа
       async function openClientKey(name) {
         haptic(10);
         try {
@@ -2812,30 +3181,31 @@ html
           els.keyTitle.textContent = `Ключ • ${name}`;
           els.configText.textContent = config;
           const copied = await copyToClipboard(config);
-          const note = copied
-            ? 'Скопирован в буфер обмена'
-            : 'Выделите и скопируйте текст';
-          els.keySubtitle.innerHTML = `${renderRouteBadgeHtml(routeType)}<span>${note}</span>`;
-          showToast(copied ? 'Ключ скопирован!' : 'Не удалось скопировать автоматически', copied ? 'success' : 'error');
+          els.keySubtitle.innerHTML = `${renderRouteBadgeHtml(routeType)}${renderSpeedBadgeHtml(name)}`;
+          if (copied) {
+            flashCopiedButton(els.copyConfigAgainBtn, els.copyConfigLabel);
+            showToast('Ключ скопирован!');
+          } else {
+            showToast('Не удалось скопировать автоматически', 'error');
+          }
           openModal(els.keyModal);
         } catch (err) {
           showToast(err.message || 'Не удалось загрузить ключ', 'error');
         }
       }
 
-      // Открытие модалки настроек
       function openSettingsModal() {
         els.apiUrlInput.value = state.apiUrl;
         els.apiTokenInput.value = state.token;
         els.settingsError.textContent = '';
         els.settingsError.classList.remove('visible');
-        const hasSaved = Boolean(state.apiUrl || state.token || state.demoMode);
-        els.resetSettingsBtn.style.display = hasSaved ? 'inline-flex' : 'none';
-        els.closeSettingsBtn.style.visibility = hasSaved ? 'visible' : 'hidden';
+        setPingResult('', '');
+        const hasConfigured = Boolean(state.apiUrl && state.token) || state.demoMode;
+        els.resetSettingsBtn.style.display = hasConfigured ? 'inline-flex' : 'none';
+        els.closeSettingsBtn.style.visibility = hasConfigured ? 'visible' : 'hidden';
         openModal(els.settingsModal);
       }
 
-      // Подтверждение удаления
       function askDeleteClient(name) {
         haptic(15);
         state.pendingDeleteName = name;
@@ -2843,12 +3213,16 @@ html
         openModal(els.confirmDeleteModal);
       }
 
-      // Автообновление каждые 15 секунд при активной вкладке
+      // Умное автообновление: раз в 45 сек, на паузе при свёрнутой вкладке
       function startAutoRefresh() {
         stopAutoRefresh();
+        if (document.visibilityState !== 'visible') return;
+        if (!state.demoMode && (!state.apiUrl || !state.token)) return;
         state.refreshTimer = setInterval(() => {
-          if (document.visibilityState === 'visible' && !document.querySelector('.overlay.open')) {
+          if (document.visibilityState === 'visible') {
             refreshStatus({ showSpinner: false, showErrorToast: false });
+          } else {
+            stopAutoRefresh();
           }
         }, AUTO_REFRESH_MS);
       }
@@ -2860,7 +3234,6 @@ html
         }
       }
 
-      // Привязка обработчиков событий
       function bindEvents() {
         els.refreshBtn.addEventListener('click', () => {
           haptic(10);
@@ -2892,6 +3265,8 @@ html
             ? '<path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a18.5 18.5 0 0 1 5.06-5.94"/><path d="M9.9 4.24A10.94 10.94 0 0 1 12 4c6.5 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19"/><path d="M1 1l22 22"/>'
             : '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>';
         });
+
+        els.pingTestBtn.addEventListener('click', testApiPing);
 
         els.settingsForm.addEventListener('submit', async (e) => {
           e.preventDefault();
@@ -2946,6 +3321,7 @@ html
           stopAutoRefresh();
           clearSavedSettings();
           els.errorBanner.classList.remove('visible');
+          setPingResult('', '');
           renderDashboard();
           els.apiUrlInput.value = '';
           els.apiTokenInput.value = '';
@@ -2954,7 +3330,7 @@ html
           showToast('Настройки очищены');
         });
 
-        // Создание клиента и выбор маршрута
+        // Создание нового ключа
         els.openCreateBtn.addEventListener('click', () => {
           haptic(12);
           if (!state.demoMode && (!state.apiUrl || !state.token)) {
@@ -2962,15 +3338,29 @@ html
             return;
           }
           els.newClientName.value = '';
+          state.autoAddedVip = false;
           state.autoAddedMsk = false;
+          state.createTier = 'bum';
+          state.createType = 'direct';
           els.createError.textContent = '';
           els.createError.classList.remove('visible');
+          setCreateTierUI('bum');
           setCreateRouteUI('direct');
           openModal(els.createModal);
           setTimeout(() => els.newClientName.focus(), 220);
         });
 
         els.closeCreateBtn.addEventListener('click', () => closeModal(els.createModal));
+
+        els.tierBumBtn.addEventListener('click', () => {
+          haptic(8);
+          setCreateTierUI('bum');
+        });
+
+        els.tierVipBtn.addEventListener('click', () => {
+          haptic(8);
+          setCreateTierUI('vip');
+        });
 
         els.routeDirectBtn.addEventListener('click', () => {
           haptic(8);
@@ -2985,8 +3375,8 @@ html
         els.addMskSuffixBtn.addEventListener('click', () => {
           haptic(8);
           const raw = els.newClientName.value.trim();
-          if (!raw) {
-            els.newClientName.value = 'client_msk';
+          if (!raw || raw.toLowerCase() === 'vip_') {
+            els.newClientName.value = `${raw}client_msk`.slice(0, 32);
           } else if (!raw.toLowerCase().endsWith('_msk') && raw.length + 4 <= 32) {
             els.newClientName.value = `${raw}_msk`;
           }
@@ -2996,6 +3386,7 @@ html
         });
 
         els.newClientName.addEventListener('input', () => {
+          state.autoAddedVip = false;
           state.autoAddedMsk = false;
           els.createError.classList.remove('visible');
           updateNameFieldFeedback();
@@ -3008,6 +3399,12 @@ html
 
           if (!NAME_REGEX.test(name)) {
             els.createError.textContent = 'От 2 до 32 символов: латинские буквы, цифры, _ или -';
+            els.createError.classList.add('visible');
+            return;
+          }
+
+          if (name.toLowerCase() === 'vip_' || name.toLowerCase() === '_msk' || name.toLowerCase() === 'vip__msk') {
+            els.createError.textContent = 'Допишите имя устройства (например, vip_alex_msk)';
             els.createError.classList.add('visible');
             return;
           }
@@ -3029,7 +3426,11 @@ html
               ? res.type
               : routeType;
             closeModal(els.createModal);
-            showToast(finalType === 'bridge' ? `Ключ Москва Мост ${name} создан!` : `Ключ ${name} создан!`);
+            showToast(
+              finalType === 'bridge'
+                ? `Ключ Москва Мост ${name} создан!`
+                : `Ключ ${name} создан!`
+            );
             await refreshStatus({ showSpinner: false, showErrorToast: false });
             if (res && res.config) {
               await openClientQr(res.name || name, res.config, finalType);
@@ -3043,7 +3444,7 @@ html
           }
         });
 
-        // Поиск и фильтры
+        // Поиск и 4 чип-фильтра
         els.searchInput.addEventListener('input', () => {
           state.search = els.searchInput.value;
           els.searchClearBtn.classList.toggle('visible', state.search.length > 0);
@@ -3075,7 +3476,13 @@ html
           renderClients();
         });
 
-        // Делегирование кликов по карточкам клиентов и пустым состояниям
+        els.filterVipBtn.addEventListener('click', () => {
+          haptic(8);
+          setFilterUI('vip');
+          renderClients();
+        });
+
+        // Делегирование кликов по карточкам
         els.clientsList.addEventListener('click', (e) => {
           const btn = e.target.closest('[data-action]');
           if (!btn) return;
@@ -3098,34 +3505,65 @@ html
 
         // QR модалка
         els.closeQrBtn.addEventListener('click', () => closeModal(els.qrModal));
+
+        els.qrCopyKeyBtn.addEventListener('click', async () => {
+          haptic(12);
+          const ok = await copyToClipboard(state.activeConfig);
+          if (ok) {
+            flashCopiedButton(els.qrCopyKeyBtn, els.qrCopyKeyLabel);
+            showToast('Ключ скопирован!');
+          } else {
+            showToast('Ошибка копирования', 'error');
+          }
+        });
+
+        els.qrDownloadConfBtn.addEventListener('click', () => {
+          haptic(10);
+          downloadConfigFile(state.activeClientName || 'client', state.activeConfig);
+          showToast('Файл .conf скачан!');
+        });
+
+        els.qrShareBtn.addEventListener('click', () => {
+          shareClientConfig(state.activeClientName, state.activeConfig);
+        });
+
         els.saveQrBtn.addEventListener('click', () => {
           haptic(10);
           saveQrImage();
         });
-        els.qrCopyKeyBtn.addEventListener('click', async () => {
-          const ok = await copyToClipboard(state.activeConfig);
-          showToast(ok ? 'Ключ скопирован!' : 'Ошибка копирования', ok ? 'success' : 'error');
-        });
+
         els.qrViewKeyBtn.addEventListener('click', () => {
           closeModal(els.qrModal);
           els.keyTitle.textContent = `Ключ • ${state.activeClientName}`;
-          els.keySubtitle.innerHTML = `${renderRouteBadgeHtml(state.activeClientType)}<span>Конфигурация AmneziaWG</span>`;
+          els.keySubtitle.innerHTML = `${renderRouteBadgeHtml(state.activeClientType)}${renderSpeedBadgeHtml(state.activeClientName)}`;
           els.configText.textContent = state.activeConfig;
           openModal(els.keyModal);
         });
 
         // Ключ модалка
         els.closeKeyBtn.addEventListener('click', () => closeModal(els.keyModal));
+
         els.copyConfigAgainBtn.addEventListener('click', async () => {
-          haptic(10);
+          haptic(12);
           const ok = await copyToClipboard(state.activeConfig);
-          showToast(ok ? 'Ключ скопирован!' : 'Ошибка копирования', ok ? 'success' : 'error');
+          if (ok) {
+            flashCopiedButton(els.copyConfigAgainBtn, els.copyConfigLabel);
+            showToast('Ключ скопирован!');
+          } else {
+            showToast('Ошибка копирования', 'error');
+          }
         });
+
         els.downloadConfBtn.addEventListener('click', () => {
           haptic(10);
           downloadConfigFile(state.activeClientName || 'client', state.activeConfig);
           showToast('Файл .conf скачан!');
         });
+
+        els.keyShareBtn.addEventListener('click', () => {
+          shareClientConfig(state.activeClientName, state.activeConfig);
+        });
+
         els.keyOpenQrBtn.addEventListener('click', () => {
           closeModal(els.keyModal);
           renderQr(state.activeClientName, state.activeConfig, state.activeClientType);
@@ -3159,7 +3597,7 @@ html
           }
         });
 
-        // Закрытие модалок по клику на фон (кроме обязательной первичной настройки)
+        // Закрытие по клику на фон
         document.querySelectorAll('.overlay').forEach((overlay) => {
           overlay.addEventListener('click', (e) => {
             if (e.target !== overlay) return;
@@ -3178,24 +3616,36 @@ html
           }
         });
 
-        // Обновление при возврате на вкладку / PWA
+        // Умная пауза и возобновление при сворачивании/открытии вкладки
         document.addEventListener('visibilitychange', () => {
-          if (document.visibilityState === 'visible' && (state.demoMode || (state.apiUrl && state.token))) {
-            refreshStatus({ showSpinner: false, showErrorToast: false });
+          if (document.visibilityState === 'visible') {
+            if (state.demoMode || (state.apiUrl && state.token)) {
+              refreshStatus({ showSpinner: false, showErrorToast: false });
+              startAutoRefresh();
+            }
+          } else {
+            stopAutoRefresh();
           }
         });
       }
 
-      // Инициализация приложения
       function init() {
+        // Регистрация Service Worker (работает на HTTPS и localhost)
+        if (
+          'serviceWorker' in navigator &&
+          (location.protocol === 'https:' ||
+            location.hostname === 'localhost' ||
+            location.hostname === '127.0.0.1')
+        ) {
+          window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./sw.js').catch(() => {});
+          });
+        }
+
         loadSettings();
         bindEvents();
 
-        if (state.demoMode) {
-          initDemoData();
-          refreshStatus({ showSpinner: true, showErrorToast: false });
-          startAutoRefresh();
-        } else if (state.apiUrl && state.token) {
+        if (state.apiUrl && state.token) {
           refreshStatus({ showSpinner: true, showErrorToast: true });
           startAutoRefresh();
         } else {
