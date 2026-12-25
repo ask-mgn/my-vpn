@@ -1881,7 +1881,7 @@
             </button>
           </div>
           <div id="routeDesc" class="route-desc">
-            Прямой безлимитный канал на каждый день (<span class="mono-ip">185.199.71.172</span>).
+            Прямой безлимитный канал на каждый день (<span class="mono-ip">mgn-fast.duckdns.org</span>).
           </div>
         </div>
 
@@ -2038,8 +2038,9 @@
       const ANDROID_NAME_WARN_LEN = 15;
       const NAME_REGEX = /^[a-zA-Z0-9_-]{2,32}$/;
       const VIP_PREFIXES = ['vip_', 'ya_', 'ilnar_', 'ural_', 'zhena_', 'mama_', 'papa_'];
-      const BRIDGE_ENDPOINT = '89.169.137.18:51820';
-      const DIRECT_ENDPOINT = '185.199.71.172:51820';
+      const BRIDGE_ENDPOINT = '51.250.86.220:55974';
+      const DIRECT_ENDPOINT = 'mgn-fast.duckdns.org:55974';
+
 
       const state = {
         apiUrl: '',
@@ -2687,7 +2688,7 @@
 
         els.routeDesc.classList.toggle('is-bridge', isBridge);
         if (isBridge) {
-          els.routeDesc.innerHTML = 'Резервный маршрут Москва Мост → Париж (<span class="mono-ip">89.169.137.18 → 185.199.71.172</span>) для обхода «белых списков» операторов.';
+          els.routeDesc.innerHTML = 'Резервный маршрут Москва Мост → Париж (<span class="mono-ip">51.250.86.220 → mgn-fast.duckdns.org</span>) для обхода «белых списков» операторов.';
           els.newClientName.placeholder = state.createTier === 'vip' ? 'vip_drug_msk' : 'papa_phone_msk';
           els.nameHint.textContent = 'Рекомендуется суффикс _msk для резервного ключа';
           els.generateClientBtn.classList.add('bridge-cta');
